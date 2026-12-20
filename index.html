@@ -29,12 +29,10 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-  
-<!-- iOS Web App Icons & Settings -->
-    <link rel="apple-touch-icon" sizes="180x180" href="Atouch.png">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="HK Transit">
+  <!-- Inline SVG Apple Touch Icon & Favicon -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%231e3a8a'/%3E%3Cstop offset='50%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%230891b2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Cpath d='M52 54c0-10 8-18 18-18h40c10 0 18 8 18 18v58c0 8-6 14-14 14h-4v10a6 6 0 0 1-12 0v-10H82v10a6 6 0 0 1-12 0v-10h-4c-8 0-14-6-14-14V54zm14 4v32h48V58H66zm8 52a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm32 0a7 7 0 1 0 0-14 7 7 0 0 0 0 14z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M18 18c0-4 3-7 7-7h14c4 0 7 3 7 7v22c0 3-2 5-5 5h-1v4a2 2 0 1 1-4 0v-4H28v4a2 2 0 1 1-4 0v-4h-1c-3 0-5-2-5-5V18zm5 2v12h18V20H23zm3 19a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zm12 0a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z' fill='%23fff'/%3E%3C/svg%3E" />
+
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -387,11 +385,11 @@
         <!-- Quick Route Suggestions (Bus + LRT Train + MTR Bus) -->
         <div class="mt-2.5 flex flex-wrap items-center gap-1.5">
           <span class="text-[11px] font-medium text-slate-400">熱門：</span>
-          <button type="button" data-quick-route="968" class="quick-route-chip rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-semibold text-red-700 ring-1 ring-red-200/70 transition hover:bg-red-100">968</button>
+          <button type="button" data-quick-route="259S" class="quick-route-chip rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-semibold text-red-700 ring-1 ring-red-200/70 transition hover:bg-red-100">259S</button>
           <button type="button" data-quick-route="B3X" class="quick-route-chip rounded-full bg-yellow-50 px-2.5 py-0.5 text-xs font-semibold text-yellow-800 ring-1 ring-yellow-200/80 transition hover:bg-yellow-100">B3X</button>
           <button type="button" data-quick-route="505" class="quick-route-chip rounded-full bg-orange-50 px-2.5 py-0.5 text-xs font-semibold text-orange-700 ring-1 ring-orange-200/80 transition hover:bg-orange-100">輕鐵 505</button>
           <button type="button" data-quick-route="614" class="quick-route-chip rounded-full bg-orange-50 px-2.5 py-0.5 text-xs font-semibold text-orange-700 ring-1 ring-orange-200/80 transition hover:bg-orange-100">輕鐵 614</button>
-          <button type="button" data-quick-route="705" class="quick-route-chip rounded-full bg-orange-50 px-2.5 py-0.5 text-xs font-semibold text-orange-700 ring-1 ring-orange-200/80 transition hover:bg-orange-100">輕鐵 705</button>
+          <button type="button" data-quick-route="62P" class="quick-route-chip rounded-full bg-orange-50 px-2.5 py-0.5 text-xs font-semibold text-red-700 ring-1 ring-red-200/70 transition hover:bg-red-100">62P</button>
           <button type="button" data-quick-route="K51" class="quick-route-chip rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-semibold text-teal-700 ring-1 ring-teal-200/80 transition hover:bg-teal-100">港鐵巴 K51</button>
           <button type="button" data-quick-route="506" class="quick-route-chip rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-semibold text-teal-700 ring-1 ring-teal-200/80 transition hover:bg-teal-100">港鐵巴 506</button>
         </div>
@@ -801,6 +799,7 @@
       'K52A': { outTc: '曾咀', outEn: 'Tsang Tsui', inTc: '屯門站', inEn: 'Tuen Mun Station' },
       'K52P': { outTc: '屯門站', outEn: 'Tuen Mun Station', inTc: '龍鼓灘', inEn: 'Lung Kwu Tan' },
       'K53':  { outTc: '掃管笏（循環線）', outEn: 'So Kwun Wat (Circular)', inTc: '屯門站', inEn: 'Tuen Mun Station' },
+      'K53S': { outTc: '屯門站（循環線）', outEn: 'Tuen Mun Station (Circular)', inTc: '屯門站', inEn: 'Tuen Mun Station' },
       'K54':  { outTc: '屯門市中心（循環線）', outEn: 'Tuen Mun Town Centre (Circular)', inTc: '和田邨', inEn: 'Wo Tin Estate' },
       'K54A': { outTc: '兆康站', outEn: 'Siu Hong Station', inTc: '和田邨', inEn: 'Wo Tin Estate' },
       'K58':  { outTc: '青山灣', outEn: 'Castle Peak Bay', inTc: '富泰', inEn: 'Fu Tai' },
@@ -821,6 +820,777 @@
       'K14':  { outTc: '大埔墟站', outEn: 'Tai Po Market Station', inTc: '大埔超級城', inEn: 'Tai Po Mega Mall' },
       'K17':  { outTc: '富善', outEn: 'Fu Shin', inTc: '大埔墟站', inEn: 'Tai Po Market Station' },
       'K18':  { outTc: '廣福', outEn: 'Kwong Fuk', inTc: '大埔墟站', inEn: 'Tai Po Market Station' }
+    };
+
+    // Official MTR Bus Stop Directory (embedded from opendata.mtr.com.hk/data/mtr_bus_stops.csv
+    // to avoid browser CORS blocks; overlaid automatically if live CSV fetch succeeds)
+    // Format: STATION_ID -> [name_chi, name_eng, lat, lng]
+    const MTR_BUS_STOPS_DATA = {
+      "506-D010": ["兆麟", "Siu Lun", 22.38551, 113.9767],
+      "506-D020": ["友愛邨", "Yau Oi Estate", 22.387783, 113.975189],
+      "506-D030": ["輕鐵市中心站", "LR Town Centre Stop", 22.392125, 113.975128],
+      "506-D040": ["輕鐵屯門站", "LR Tuen Mun Stop", 22.393937, 113.973896],
+      "506-D050": ["輕鐵建安站", "LR Kin On Stop", 22.394687, 113.970746],
+      "506-D060": ["輕鐵青雲站", "LR Tsing Wun Stop", 22.393382, 113.967707],
+      "506-D070": ["聖彼得堂", "SKH St. Peter's Church", 22.391722, 113.967726],
+      "506-D080": ["富健花園", "Glorious Garden", 22.383618, 113.964478],
+      "506-D090": ["新屯門中心", "Sun Tuen Mun Centre", 22.382269, 113.963833],
+      "506-D100": ["輕鐵蝴蝶站", "LR Butterfly Stop", 22.377547, 113.961481],
+      "506-D110": ["蝴蝶邨蝶心樓", "Tip Sum House, Butterfly Estate", 22.374219, 113.962106],
+      "506-D120": ["湖景邨湖碧樓", "Wu Pik House, Wu King Estate", 22.373549, 113.964341],
+      "506-D130": ["海翠花園", "Pierhead Garden", 22.373192, 113.966053],
+      "506-D140": ["屯門碼頭", "Tuen Mun Ferry Pier", 22.37259, 113.96699],
+      "506-U010": ["屯門碼頭", "Tuen Mun Ferry Pier", 22.37259, 113.96699],
+      "506-U020": ["美樂花園", "Melody Garden", 22.375834, 113.960628],
+      "506-U030": ["輕鐵蝴蝶站", "LR Butterfly Stop", 22.378364, 113.961965],
+      "506-U040": ["輕鐵車廠站", "Light Rail Depot Stop", 22.382203, 113.96359],
+      "506-U045": ["富健花園", "Glorious Garden", 22.384408, 113.965174],
+      "506-U050": ["輕鐵龍門站", "LR Lung Mun Stop", 22.385399, 113.965222],
+      "506-U060": ["輕鐵青雲站", "LR Tsing Wun Stop", 22.393627, 113.96752],
+      "506-U070": ["輕鐵建安站", "LR Kin On Stop", 22.395064, 113.969953],
+      "506-U075": ["屯門站", "Tuen Mun Station", 22.394225, 113.973358],
+      "506-U080": ["港鐵屯門站", "MTR Tuen Mun Station", 22.394117, 113.973992],
+      "506-U090": ["屯門市中心", "Tuen Mun Town Centre", 22.391352, 113.975474],
+      "506-U100": ["安定邨", "On Ting Estate", 22.387312, 113.975341],
+      "506-U110": ["輕鐵三聖站", "LR Sam Shing Stop", 22.382916, 113.976276],
+      "506-U120": ["兆麟", "Siu Lun", 22.38551, 113.9767],
+      "K12-D010": ["八號花園", "Eightland Garden", 22.452836, 114.166496],
+      "K12-D020": ["大埔超級城", "Tai Po Mega Mall", 22.451278, 114.170087],
+      "K12-D030": ["新達廣場", "Uptown Plaza", 22.443712, 114.16991],
+      "K12-D040": ["大埔墟站", "Tai Po Market Station", 22.444414, 114.169471],
+      "K12-U010": ["大埔墟站", "Tai Po Market Station", 22.444414, 114.169471],
+      "K12-U020": ["大埔超級城", "Tai Po Mega Mall", 22.450971, 114.169957],
+      "K12-U030": ["八號花園", "Eightland Garden", 22.452836, 114.166496],
+      "K14-D010": ["大埔超級城", "Tai Po Mega Mall", 22.451278, 114.170087],
+      "K14-D020": ["新達廣場", "Uptown Plaza", 22.443712, 114.16991],
+      "K14-D030": ["大埔墟站", "Tai Po Market Station", 22.444414, 114.169471],
+      "K17-D010": ["富善", "Fu Shin", 22.454322, 114.174098],
+      "K17-D020": ["新達廣場", "Uptown Plaza", 22.443712, 114.16991],
+      "K17-D030": ["大埔墟站", "Tai Po Market Station", 22.444414, 114.169471],
+      "K17-U010": ["大埔墟站", "Tai Po Market Station", 22.444414, 114.169471],
+      "K17-U020": ["大埔中心第五期", "Tai Po Centre Phase 5", 22.453021, 114.172331],
+      "K17-U030": ["怡雅苑", "Yee Nga Court", 22.454538, 114.174428],
+      "K17-U040": ["富善", "Fu Shin", 22.454322, 114.174098],
+      "K18-D010": ["廣福", "Kwong Fuk", 22.4487, 114.174398],
+      "K18-D020": ["新達廣場", "Uptown Plaza", 22.443712, 114.16991],
+      "K18-D030": ["大埔墟站", "Tai Po Market Station", 22.444414, 114.169471],
+      "K18-U010": ["大埔墟站", "Tai Po Market Station", 22.444414, 114.169471],
+      "K51-D010": ["大欖", "Tai Lam", 22.362495, 114.019113],
+      "K51-D020": ["小欖", "Siu Lam", 22.364165, 114.014994],
+      "K51-D030": ["小欖澄麗路", "Ching Lai Road Siu Lam", 22.365696, 114.01244],
+      "K51-D040": ["小欖村", "Siu Lam Tsuen", 22.366338, 114.00949],
+      "K51-D050": ["小欖新村", "Siu Lam San Tsuen", 22.366102, 114.005524],
+      "K51-D055": ["青發街簡約公屋", "Tsing Fat Street Light Public Housing", 22.363622, 113.999915],
+      "K51-D060": ["愛琴灣", "The Aegean", 22.366573, 114.001616],
+      "K51-D070": ["小秀上村", "Siu Sau Sheung Tsuen", 22.368003, 113.999085],
+      "K51-D080": ["龍珠島", "Pearl Island", 22.368035, 113.996264],
+      "K51-D090": ["香港黃金海岸", "Hong Kong Gold Coast", 22.371285, 113.993882],
+      "K51-D100": ["黃金泳灘", "Golden Beach", 22.373628, 113.991213],
+      "K51-D110": ["咖啡灣", "Cafeteria Beach", 22.3759, 113.985635],
+      "K51-D120": ["碧翠花園", "Bayview Terrace", 22.377927, 113.983242],
+      "K51-D130": ["青山灣碼頭", "Castle Peak Bay Pier", 22.378957, 113.980602],
+      "K51-D140": ["三聖邨", "Sam Shing Estate", 22.381214, 113.979092],
+      "K51-D160": ["胡陳金枝中學", "Mrs Aw Boon Haw Secondary School", 22.383774, 113.97939],
+      "K51-D170": ["青善遊樂場", "Tsing Sin Playground", 22.384602, 113.980638],
+      "K51-D180": ["置樂花園", "Chi Lok Fa Yuen", 22.387355, 113.98069],
+      "K51-D190": ["屯門官立中學", "Tuen Mun Government Secondary School", 22.390433, 113.978805],
+      "K51-D200": ["輕鐵市中心站", "LR Town Centre Stop", 22.392116, 113.975082],
+      "K51-D210": ["港鐵屯門站", "MTR Tuen Mun Station", 22.395021, 113.974444],
+      "K51-D220": ["聖公會聖西門呂明才中學", "SKH St. Simon's Lui Ming Choi Secondary School", 22.397311, 113.974853],
+      "K51-D230": ["景峰花園", "Prime View Garden", 22.40334, 113.979247],
+      "K51-D240": ["輕鐵鳳地站", "LR Fung Tei Stop", 22.407254, 113.978641],
+      "K51-D250": ["港鐵兆康站 (南)", "MTR Siu Hong Station (South)", 22.410378, 113.978607],
+      "K51-D260": ["彩暉花園", "Brilliant Garden", 22.408779, 113.980397],
+      "K51-D270": ["嶺南大學", "Lingnan University", 22.410694, 113.982212],
+      "K51-D280": ["倚嶺南庭", "South Hillcrest", 22.411927, 113.983128],
+      "K51-D290": ["富泰", "Fu Tai", 22.413286, 113.982895],
+      "K51-U010": ["富泰", "Fu Tai", 22.413286, 113.982895],
+      "K51-U020": ["聚康山莊", "Beneville", 22.412025, 113.983771],
+      "K51-U030": ["嶺南大學", "Lingnan University", 22.41059, 113.982387],
+      "K51-U040": ["彩暉花園", "Brilliant Garden", 22.408575, 113.980046],
+      "K51-U050": ["港鐵兆康站 (南)", "MTR Siu Hong Station (South)", 22.410247, 113.978583],
+      "K51-U065": ["景峰花園", "Prime View Garden", 22.403584, 113.979552],
+      "K51-U070": ["雅都商場", "ACME Shopping Arcade", 22.39834, 113.9752],
+      "K51-U080": ["德政圍", "Tak Ching Court", 22.39494, 113.9746],
+      "K51-U090": ["屯門市中心", "Tuen Mun Town Centre", 22.39153, 113.9755],
+      "K51-U100": ["屯門官立中學", "Tuen Mun Government Secondary School", 22.3906, 113.9788],
+      "K51-U110": ["恒順園", "Handsome Court", 22.38771, 113.9807],
+      "K51-U120": ["恒豐園", "Harvest Garden", 22.38519, 113.981],
+      "K51-U130": ["三聖邨", "Sam Shing Estate", 22.381748, 113.978862],
+      "K51-U140": ["青山灣", "Castle Peak Beach", 22.378898, 113.980751],
+      "K51-U150": ["海景花園", "Seaview Garden", 22.377938, 113.983475],
+      "K51-U160": ["咖啡灣", "Cafeteria Beach", 22.374926, 113.986745],
+      "K51-U170": ["黃金泳灘", "Golden Beach", 22.373784, 113.990756],
+      "K51-U180": ["香港黃金海岸", "Hong Kong Gold Coast", 22.372025, 113.993574],
+      "K51-U190": ["嘉禾里村", "Kar Wo Lei Tsuen", 22.36945, 113.9954],
+      "K51-U200": ["小秀村", "Siu Sau Tsuen", 22.36817, 113.9991],
+      "K51-U205": ["青發街簡約公屋", "Tsing Fat Street Light Public Housing", 22.363622, 113.999915],
+      "K51-U210": ["愛琴灣", "The Aegean", 22.36627, 114.0033],
+      "K51-U220": ["小欖新村", "Siu Lam San Tsuen", 22.36638, 114.0063],
+      "K51-U230": ["小欖村", "Siu Lam Tsuen", 22.3663, 114.0113],
+      "K51-U240": ["小欖澄麗路", "Ching Lai Road Siu Lam", 22.36497, 114.0133],
+      "K51-U250": ["大欖", "Tai Lam", 22.362495, 114.019113],
+      "K51A-D010": ["掃管笏村", "So Kwun Wat Tsuen", 22.375743, 113.999829],
+      "K51A-D020": ["掃管笏", "So Kwun Wat", 22.372023, 114.003593],
+      "K51A-D030": ["掃管笏路", "So Kwun Wat Road", 22.374216, 114.002295],
+      "K51A-D040": ["管翠路8號", "8 Kwun Chui Road", 22.373699, 113.999513],
+      "K51A-D050": ["管翠路", "Kwun Chui Road", 22.375123, 113.997707],
+      "K51A-D060": ["愛琴海岸", "Aegean Coast", 22.371473, 113.995381],
+      "K51A-D070": ["香港黃金海岸", "Hong Kong Gold Coast", 22.371294, 113.993906],
+      "K51A-D080": ["黃金泳灘", "Golden Beach", 22.373628, 113.991213],
+      "K51A-D090": ["咖啡灣", "Cafeteria Beach", 22.3759, 113.985635],
+      "K51A-D100": ["碧翠花園", "Bayview Terrace", 22.377927, 113.983242],
+      "K51A-D110": ["青山灣碼頭", "Castle Peak Bay Pier", 22.378957, 113.980602],
+      "K51A-D120": ["三聖邨", "Sam Shing Estate", 22.381214, 113.979092],
+      "K51A-D140": ["胡陳金枝中學", "Mrs Aw Boon Haw Secondary School", 22.383774, 113.97939],
+      "K51A-D150": ["青善遊樂場", "Tsing Sin Playground", 22.384602, 113.980638],
+      "K51A-D160": ["置樂花園", "Chi Lok Fa Yuen", 22.387355, 113.98069],
+      "K51A-D170": ["屯門官立中學", "Tuen Mun Government Secondary School", 22.390433, 113.978805],
+      "K51A-D180": ["輕鐵市中心站", "LR Town Centre Stop", 22.392116, 113.975082],
+      "K51A-D190": ["港鐵屯門站", "MTR Tuen Mun Station", 22.395021, 113.974444],
+      "K51A-D200": ["聖公會聖西門呂明才中學", "SKH St. Simon's Lui Ming Choi Secondary School", 22.397311, 113.974853],
+      "K51A-D210": ["景峰花園", "Prime View Garden", 22.40334, 113.979247],
+      "K51A-D220": ["輕鐵鳳地站", "LR Fung Tei Stop", 22.407254, 113.978641],
+      "K51A-D230": ["港鐵兆康站 (南)", "MTR Siu Hong Station (South)", 22.410378, 113.978607],
+      "K51A-D240": ["彩暉花園", "Brilliant Garden", 22.408779, 113.980397],
+      "K51A-D250": ["嶺南大學", "Lingnan University", 22.410694, 113.982212],
+      "K51A-D260": ["倚嶺南庭", "South Hillcrest", 22.411927, 113.983128],
+      "K51A-D270": ["富泰", "Fu Tai", 22.413286, 113.982895],
+      "K51A-U010": ["富泰", "Fu Tai", 22.413286, 113.982895],
+      "K51A-U020": ["聚康山莊", "Beneville", 22.412025, 113.983771],
+      "K51A-U030": ["嶺南大學", "Lingnan University", 22.41059, 113.982387],
+      "K51A-U040": ["彩暉花園", "Brilliant Garden", 22.408575, 113.980046],
+      "K51A-U050": ["港鐵兆康站 (南)", "MTR Siu Hong Station (South)", 22.410247, 113.978583],
+      "K51A-U060": ["井財街", "Tseng Choi Street", 22.40205, 113.9776],
+      "K51A-U070": ["雅都商場", "ACME Shopping Arcade", 22.39834, 113.9752],
+      "K51A-U080": ["德政圍", "Tak Ching Court", 22.39494, 113.9746],
+      "K51A-U090": ["屯門市中心", "Tuen Mun Town Centre", 22.39153, 113.9755],
+      "K51A-U100": ["屯門官立中學", "Tuen Mun Government Secondary School", 22.3906, 113.9788],
+      "K51A-U110": ["恒順園", "Handsome Court", 22.38771, 113.9807],
+      "K51A-U120": ["恒豐園", "Harvest Garden", 22.38519, 113.981],
+      "K51A-U130": ["三聖邨", "Sam Shing Estate", 22.381748, 113.978862],
+      "K51A-U140": ["青山灣", "Castle Peak Beach", 22.378898, 113.980751],
+      "K51A-U150": ["海景花園", "Seaview Garden", 22.377938, 113.983475],
+      "K51A-U160": ["咖啡灣", "Cafeteria Beach", 22.374926, 113.986745],
+      "K51A-U170": ["黃金泳灘", "Golden Beach", 22.373784, 113.990756],
+      "K51A-U180": ["香港黃金海岸", "Hong Kong Gold Coast", 22.372025, 113.993574],
+      "K51A-U190": ["愛琴海岸", "Aegean Coast", 22.371605, 113.9954],
+      "K51A-U200": ["掃管笏變電站", "So Kwun Wat Sub-station", 22.373878, 113.996144],
+      "K51A-U210": ["掃管笏村", "So Kwun Wat Tsuen", 22.375743, 113.999829],
+      "K51A-U220": ["掃管笏", "So Kwun Wat", 22.372023, 114.003593],
+      "K51A-U230": ["掃管笏路", "So Kwun Wat Road", 22.374216, 114.002295],
+      "K51A-U240": ["管翠路8號", "8 Kwun Chui Road", 22.373699, 113.999513],
+      "K51A-U250": ["掃管笏村", "So Kwun Wat Tsuen", 22.375743, 113.999829],
+      "K52-ND010": ["龍鼓灘", "Lung Kwu Tan", 22.390617, 113.920146],
+      "K52-ND020": ["沙埔崗127號", "No.127 Sha Po Kong", 22.389103, 113.920301],
+      "K52-ND030": ["沙埔崗177號", "No.177 Sha Po Kong", 22.388058, 113.920786],
+      "K52-ND040": ["沙埔崗288號", "No.288 Sha Po Kong", 22.386623, 113.921158],
+      "K52-ND050": ["沙埔崗351號", "No.351 Sha Po Kong", 22.385511, 113.921257],
+      "K52-ND060": ["中電 A廠", "CLP (Plant A)", 22.38252, 113.92102],
+      "K52-ND070": ["紹榮鋼鐵", "Shiu Wing Steel Mill", 22.37012, 113.92898],
+      "K52-ND080": ["環保園", "EcoPark", 22.37001, 113.93439],
+      "K52-ND090": ["內河碼頭", "River Trade Terminal", 22.36855, 113.938063],
+      "K52-ND100": ["政府車場", "Government Depot", 22.366875, 113.944272],
+      "K52-ND110": ["望后石", "Pillar Point", 22.368667, 113.948837],
+      "K52-ND120": ["蝴蝶灣公園", "Butterfly Beach Park", 22.3729, 113.954631],
+      "K52-ND130": ["屯門公眾騎術學校", "Tuen Mun Public Riding School", 22.375258, 113.958583],
+      "K52-ND140": ["輕鐵蝴蝶站", "LR Butterfly Stop", 22.378359, 113.961955],
+      "K52-ND150": ["輕鐵車廠站", "Light Rail Depot Stop", 22.382203, 113.96359],
+      "K52-ND160": ["輕鐵龍門站", "LR Lung Mun Stop", 22.385399, 113.965222],
+      "K52-ND170": ["輕鐵青雲站", "LR Tsing Wun Stop", 22.393627, 113.96752],
+      "K52-ND180": ["輕鐵建安站", "LR Kin On Stop", 22.395064, 113.969953],
+      "K52-ND190": ["屯門站", "Tuen Mun Station", 22.394117, 113.973992],
+      "K52-ND200": ["屯門市中心", "Tuen Mun Town Centre", 22.391543, 113.975435],
+      "K52-ND210": ["屯門官立中學", "Tuen Mun Government Secondary School", 22.3906, 113.9788],
+      "K52-ND220": ["恒順園", "Handsome Court", 22.38771, 113.9807],
+      "K52-ND230": ["恒豐園", "Harvest Garden", 22.38519, 113.981],
+      "K52-ND240": ["輕鐵三聖站", "LR Sam Shing Stop", 22.382769, 113.976256],
+      "K52-ND250": ["屯門中央廣場", "Tuen Mun Central Square", 22.380902, 113.972021],
+      "K52-ND260": ["湖景邨湖翠樓", "Wu Tsui House, Wu King Estate", 22.37652, 113.966372],
+      "K52-ND270": ["兆禧苑", "Siu Hei Court", 22.374598, 113.965833],
+      "K52-ND280": ["海翠花園", "Pierhead Garden", 22.373244, 113.965958],
+      "K52-ND290": ["邁亞美海灣", "Miami Beach Towers", 22.372843, 113.969696],
+      "K52-ND300": ["悅湖山莊", "Yuet Wu Villa", 22.375257, 113.968481],
+      "K52-NU010": ["悅湖山莊", "Yuet Wu Villa", 22.375261, 113.968532],
+      "K52-NU020": ["邁亞美海灣", "Miami Beach Towers", 22.372808, 113.970095],
+      "K52-NU030": ["屯門碼頭", "Tuen Mun Ferry Pier", 22.372801, 113.967391],
+      "K52-NU040": ["湖景邨湖畔樓", "Wu Boon House, Wu King Estate", 22.374496, 113.965605],
+      "K52-NU050": ["湖景邨湖翠樓", "Wu Tsui House, Wu King Estate", 22.376739, 113.966289],
+      "K52-NU060": ["屯門中央廣場", "Tuen Mun Central Square", 22.381216, 113.972293],
+      "K52-NU070": ["輕鐵三聖站", "LR Sam Shing Stop", 22.382943, 113.976283],
+      "K52-NU080": ["胡陳金枝中學", "Mrs Aw Boon Haw Secondary School", 22.383774, 113.97939],
+      "K52-NU090": ["青善遊樂場", "Tsing Sin Playground", 22.38457, 113.98065],
+      "K52-NU100": ["置樂花園", "Chi Lok Fa Yuen", 22.387385, 113.980666],
+      "K52-NU110": ["屯門官立中學", "Tuen Mun Government Secondary School", 22.390462, 113.97885],
+      "K52-NU120": ["輕鐵市中心站", "LR Town Centre Stop", 22.392116, 113.975082],
+      "K52-NU140": ["輕鐵屯門站", "LR Tuen Mun Stop", 22.393937, 113.973896],
+      "K52-NU150": ["輕鐵建安站", "LR Kin On Stop", 22.394687, 113.970746],
+      "K52-NU160": ["輕鐵青雲站", "LR Tsing Wun Stop", 22.393382, 113.967707],
+      "K52-NU170": ["聖彼得堂", "SKH St. Peter's Church", 22.391722, 113.967726],
+      "K52-NU180": ["富健花園", "Glorious Garden", 22.383618, 113.964478],
+      "K52-NU190": ["新屯門中心", "Sun Tuen Mun Centre", 22.382269, 113.963833],
+      "K52-NU200": ["輕鐵蝴蝶站", "LR Butterfly Stop", 22.377549, 113.961472],
+      "K52-NU210": ["屯門公眾騎術學校", "Tuen Mun Public Riding School", 22.375483, 113.959318],
+      "K52-NU220": ["蝴蝶灣公園", "Butterfly Beach Park", 22.37319, 113.95473],
+      "K52-NU230": ["望后石", "Pillar Point", 22.368528, 113.948898],
+      "K52-NU240": ["政府車場", "Government Depot", 22.366727, 113.94371],
+      "K52-NU250": ["內河碼頭", "River Trade Terminal", 22.36857, 113.93822],
+      "K52-NU260": ["環保園", "EcoPark", 22.36999, 113.93403],
+      "K52-NU270": ["紹榮鋼鐵", "Shiu Wing Steel Mill", 22.36995, 113.92874],
+      "K52-NU280": ["沙埔崗312號", "No.312 Sha Po Kong", 22.386382, 113.921122],
+      "K52-NU290": ["沙埔崗177號", "No.177 Sha Po Kong", 22.388034, 113.920786],
+      "K52-NU300": ["沙埔崗127號", "No.127 Sha Po Kong", 22.389307, 113.920224],
+      "K52-NU310": ["龍鼓灘", "Lung Kwu Tan", 22.390617, 113.920146],
+      "K52A-D010": ["曾咀", "Tsang Tsui", 22.420002, 113.919644],
+      "K52A-D020": ["沙埔崗127號", "No.127 Sha Po Kong", 22.389103, 113.920301],
+      "K52A-D030": ["沙埔崗177號", "No.177 Sha Po Kong", 22.388058, 113.920786],
+      "K52A-D040": ["沙埔崗288號", "No.288 Sha Po Kong", 22.386623, 113.921158],
+      "K52A-D050": ["沙埔崗351號", "No.351 Sha Po Kong", 22.385511, 113.921257],
+      "K52A-D060": ["中電 A廠", "CLP (Plant A)", 22.38252, 113.92102],
+      "K52A-D070": ["紹榮鋼鐵", "Shiu Wing Steel Mill", 22.37012, 113.92898],
+      "K52A-D080": ["環保園", "EcoPark", 22.37001, 113.93439],
+      "K52A-D090": ["內河碼頭", "River Trade Terminal", 22.36855, 113.938063],
+      "K52A-D100": ["政府車場", "Government Depot", 22.366875, 113.944272],
+      "K52A-D110": ["望后石", "Pillar Point", 22.368667, 113.948837],
+      "K52A-D120": ["蝴蝶灣公園", "Butterfly Beach Park", 22.3729, 113.954631],
+      "K52A-D130": ["屯門公眾騎術學校", "Tuen Mun Public Riding School", 22.375258, 113.958583],
+      "K52A-D140": ["輕鐵蝴蝶站", "LR Butterfly Stop", 22.378359, 113.961955],
+      "K52A-D150": ["輕鐵車廠站", "Light Rail Depot Stop", 22.382203, 113.96359],
+      "K52A-D160": ["輕鐵龍門站", "LR Lung Mun Stop", 22.385399, 113.965222],
+      "K52A-D170": ["輕鐵青雲站", "LR Tsing Wun Stop", 22.393627, 113.96752],
+      "K52A-D180": ["輕鐵建安站", "LR Kin On Stop", 22.395064, 113.969953],
+      "K52A-D190": ["屯門站", "Tuen Mun Station", 22.394225, 113.973358],
+      "K52A-U010": ["屯門站", "Tuen Mun Station", 22.394225, 113.973358],
+      "K52A-U015": ["輕鐵屯門站", "LR Tuen Mun Stop", 22.393937, 113.973896],
+      "K52A-U020": ["輕鐵建安站", "LR Kin On Stop", 22.394687, 113.970746],
+      "K52A-U030": ["輕鐵青雲站", "LR Tsing Wun Stop", 22.393382, 113.967707],
+      "K52A-U040": ["聖彼得堂", "SKH St. Peter's Church", 22.391722, 113.967726],
+      "K52A-U050": ["富健花園", "Glorious Garden", 22.383618, 113.964478],
+      "K52A-U060": ["新屯門中心", "Sun Tuen Mun Centre", 22.382269, 113.963833],
+      "K52A-U070": ["輕鐵蝴蝶站", "LR Butterfly Stop", 22.377547, 113.961481],
+      "K52A-U080": ["屯門公眾騎術學校", "Tuen Mun Public Riding School", 22.375483, 113.959318],
+      "K52A-U090": ["蝴蝶灣公園", "Butterfly Beach Park", 22.37319, 113.95473],
+      "K52A-U100": ["望后石", "Pillar Point", 22.368528, 113.948898],
+      "K52A-U110": ["政府車場", "Government Depot", 22.366727, 113.94371],
+      "K52A-U120": ["內河碼頭", "River Trade Terminal", 22.36857, 113.93822],
+      "K52A-U130": ["環保園", "EcoPark", 22.36999, 113.93403],
+      "K52A-U140": ["紹榮鋼鐵", "Shiu Wing Steel Mill", 22.36995, 113.92874],
+      "K52A-U150": ["沙埔崗312號", "No.312 Sha Po Kong", 22.386382, 113.921122],
+      "K52A-U160": ["沙埔崗177號", "No.177 Sha Po Kong", 22.388034, 113.920786],
+      "K52A-U170": ["沙埔崗127號", "No.127 Sha Po Kong", 22.389307, 113.920224],
+      "K52A-U180": ["曾咀", "Tsang Tsui", 22.420002, 113.919644],
+      "K52P-D010": ["龍鼓灘", "Lung Kwu Tan", 22.390617, 113.920146],
+      "K52P-D020": ["沙埔崗127號", "No.127 Sha Po Kong", 22.389103, 113.920301],
+      "K52P-D030": ["沙埔崗177號", "No.177 Sha Po Kong", 22.388058, 113.920786],
+      "K52P-D040": ["沙埔崗288號", "No.288 Sha Po Kong", 22.386623, 113.921158],
+      "K52P-D050": ["沙埔崗351號", "No.351 Sha Po Kong", 22.385511, 113.921257],
+      "K52P-D060": ["中電 A廠", "CLP (Plant A)", 22.38252, 113.92102],
+      "K52P-D070": ["紹榮鋼鐵", "Shiu Wing Steel Mill", 22.37012, 113.92898],
+      "K52P-D080": ["環保園", "EcoPark", 22.37001, 113.93439],
+      "K52P-D090": ["內河碼頭", "River Trade Terminal", 22.36855, 113.938063],
+      "K52P-D100": ["政府車場", "Government Depot", 22.366875, 113.944272],
+      "K52P-D110": ["望后石", "Pillar Point", 22.368667, 113.948837],
+      "K52P-D120": ["蝴蝶灣公園", "Butterfly Beach Park", 22.3729, 113.954631],
+      "K52P-D130": ["屯門公眾騎術學校", "Tuen Mun Public Riding School", 22.375258, 113.958583],
+      "K52P-D140": ["輕鐵蝴蝶站", "LR Butterfly Stop", 22.378359, 113.961955],
+      "K52P-D150": ["悅湖山莊", "Yuet Wu Villa", 22.375261, 113.968532],
+      "K52P-D160": ["邁亞美海灣", "Miami Beach Towers", 22.372808, 113.970095],
+      "K52P-D170": ["屯門碼頭", "Tuen Mun Ferry Pier", 22.372801, 113.967391],
+      "K52P-D180": ["湖景邨湖畔樓", "Wu Boon House, Wu King Estate", 22.374496, 113.965605],
+      "K52P-D190": ["湖景邨湖翠樓", "Wu Tsui House, Wu King Estate", 22.376739, 113.966289],
+      "K52P-D200": ["兆山苑", "Siu Shan Court", 22.378585, 113.963758],
+      "K52P-D210": ["輕鐵車廠站", "Light Rail Depot Stop", 22.382203, 113.96359],
+      "K52P-D220": ["輕鐵龍門站", "LR Lung Mun Stop", 22.385399, 113.965222],
+      "K52P-D230": ["輕鐵青雲站", "LR Tsing Wun Stop", 22.393627, 113.96752],
+      "K52P-D240": ["輕鐵建安站", "LR Kin On Stop", 22.395064, 113.969953],
+      "K52P-D250": ["屯門站", "Tuen Mun Station", 22.394225, 113.973358],
+      "K53-D010": ["掃管笏", "So Kwun Wat", 22.372023, 114.003593],
+      "K53-D015": ["掃管笏路", "So Kwun Wat Road", 22.374216, 114.002295],
+      "K53-D020": ["管翠路8號", "8 Kwun Chui Road", 22.373699, 113.999513],
+      "K53-D030": ["管翠路", "Kwun Chui Road", 22.375123, 113.997707],
+      "K53-D040": ["愛琴海岸", "Aegean Coast", 22.371473, 113.995381],
+      "K53-D050": ["香港黃金海岸", "Hong Kong Gold Coast", 22.371294, 113.993906],
+      "K53-D060": ["黃金泳灘", "Golden Beach", 22.373653, 113.991237],
+      "K53-D070": ["咖啡灣", "Cafeteria Beach", 22.375924, 113.985662],
+      "K53-D080": ["碧翠花園", "Bayview Terrace", 22.377941, 113.983293],
+      "K53-D090": ["青山灣碼頭", "Castle Peak Bay Pier", 22.378954, 113.980609],
+      "K53-D100": ["三聖邨", "Sam Shing Estate", 22.381245, 113.979119],
+      "K53-D110": ["恆福花園", "Hanford Garden", 22.382079, 113.977158],
+      "K53-D120": ["胡陳金枝中學", "Mrs Aw Boon Haw Secondary School", 22.383774, 113.97939],
+      "K53-D130": ["青善遊樂場", "Tsing Sin Playground", 22.38463, 113.980641],
+      "K53-D140": ["置樂花園", "Chi Lok Fa Yuen", 22.387328, 113.980668],
+      "K53-D150": ["屯門官立中學", "Tuen Mun Government Secondary School", 22.390452, 113.978855],
+      "K53-D160": ["輕鐵市中心站", "LR Town Centre Stop", 22.392116, 113.975082],
+      "K53-U010": ["屯門站", "Tuen Mun Station", 22.394225, 113.973358],
+      "K53-U011": ["屯門站", "Tuen Mun Station", 22.394225, 113.973358],
+      "K53-U020": ["屯門市中心", "Tuen Mun Town Centre", 22.391543, 113.975435],
+      "K53-U030": ["屯門官立中學", "Tuen Mun Government Secondary School", 22.390622, 113.978751],
+      "K53-U040": ["恒順園", "Handsome Court", 22.387719, 113.980762],
+      "K53-U050": ["恒豐園", "Harvest Garden", 22.385247, 113.981068],
+      "K53-U060": ["三聖邨", "Sam Shing Estate", 22.381732, 113.978847],
+      "K53-U070": ["青山灣", "Castle Peak Beach", 22.378923, 113.980763],
+      "K53-U080": ["海景花園", "Seaview Garden", 22.377877, 113.983564],
+      "K53-U090": ["咖啡灣", "Cafeteria Beach", 22.374926, 113.986745],
+      "K53-U100": ["黃金泳灘", "Golden Beach", 22.373785, 113.990848],
+      "K53-U110": ["香港黃金海岸", "Hong Kong Gold Coast", 22.372048, 113.993608],
+      "K53-U120": ["愛琴海岸", "Aegean Coast", 22.371605, 113.9954],
+      "K53-U130": ["掃管笏變電站", "So Kwun Wat Sub-station", 22.373878, 113.996144],
+      "K53-U140": ["掃管笏村", "So Kwun Wat Tsuen", 22.375743, 113.999829],
+      "K53S-U010": ["屯門站", "Tuen Mun Station", 22.394225, 113.973358],
+      "K53S-U020": ["天后路", "Tin Hau Road", 22.391668, 113.971547],
+      "K53S-U030": ["業旺邨", "Yip Wong Estate", 22.38814, 113.97015],
+      "K53S-U040": ["屯門站", "Tuen Mun Station", 22.394225, 113.973358],
+      "K54-D010": ["屯門市廣場", "Tuen Mun Town Plaza", 22.39273, 113.976962],
+      "K54-D020": ["新墟街市", "San Hui Market", 22.398942, 113.976603],
+      "K54-D030": ["港鐵兆康站 (北)", "MTR Siu Hong Station (North)", 22.41357, 113.9791],
+      "K54-D040": ["兆康苑", "Siu Hong Court", 22.414907, 113.977412],
+      "K54-D050": ["欣寶路公共運輸交匯處", "Yan Po Road Public Transport Interchange", 22.413099, 113.972336],
+      "K54-D060": ["菁田邨", "Ching Tin Estate", 22.411974, 113.97033],
+      "K54-D070": ["和田邨", "Wo Tin Estate", 22.412954, 113.968639],
+      "K54-U010": ["和田邨", "Wo Tin Estate", 22.412954, 113.968639],
+      "K54-U020": ["菁田邨", "Ching Tin Estate", 22.412294, 113.970579],
+      "K54-U030": ["紫田村", "Tsz Tin Tsuen", 22.414395, 113.973881],
+      "K54-U040": ["欣田邨", "Yan Tin Estate", 22.41435, 113.97701],
+      "K54-U050": ["港鐵兆康站 (北)", "MTR Siu Hong Station (North)", 22.4134, 113.97902],
+      "K54-U060": ["紅橋", "Hung Kiu", 22.401996, 113.977489],
+      "K54-U070": ["屯門市中心", "Tuen Mun Town Centre", 22.391389, 113.975465],
+      "K54A-D010": ["港鐵兆康站 (北)", "MTR Siu Hong Station (North)", 22.4134, 113.97902],
+      "K54A-D020": ["兆康苑", "Siu Hong Court", 22.414907, 113.977412],
+      "K54A-D030": ["欣寶路公共運輸交匯處", "Yan Po Road Public Transport Interchange", 22.413099, 113.972336],
+      "K54A-D040": ["菁田邨", "Ching Tin Estate", 22.411974, 113.97033],
+      "K54A-D050": ["和田邨", "Wo Tin Estate", 22.412954, 113.968639],
+      "K54A-U010": ["和田邨", "Wo Tin Estate", 22.412954, 113.968639],
+      "K54A-U020": ["菁田邨", "Ching Tin Estate", 22.412294, 113.970579],
+      "K54A-U030": ["紫田村", "Tsz Tin Tsuen", 22.414395, 113.973881],
+      "K54A-U040": ["欣田邨", "Yan Tin Estate", 22.41435, 113.97701],
+      "K54A-U050": ["港鐵兆康站 (北)", "MTR Siu Hong Station (North)", 22.4134, 113.97902],
+      "K58-D001": ["掃管笏村", "So Kwun Wat Tsuen", 22.375743, 113.999829],
+      "K58-D002": ["掃管笏", "So Kwun Wat", 22.372023, 114.003593],
+      "K58-D003": ["掃管笏路", "So Kwun Wat Road", 22.374216, 114.002295],
+      "K58-D004": ["管翠路8號", "8 Kwun Chui Road", 22.373699, 113.999513],
+      "K58-D005": ["管翠路", "Kwun Chui Road", 22.375123, 113.997707],
+      "K58-D006": ["愛琴海岸", "Aegean Coast", 22.371473, 113.995381],
+      "K58-D007": ["香港黃金海岸", "Hong Kong Gold Coast", 22.371294, 113.993906],
+      "K58-D008": ["黃金泳灘", "Golden Beach", 22.373653, 113.991237],
+      "K58-D009": ["咖啡灣", "Cafeteria Beach", 22.375924, 113.985662],
+      "K58-D011": ["碧翠花園", "Bayview Terrace", 22.377941, 113.983293],
+      "K58-D012": ["青山灣碼頭", "Castle Peak Bay Pier", 22.378954, 113.980609],
+      "K58-D020": ["三聖邨", "Sam Shing Estate", 22.381189, 113.979146],
+      "K58-D030": ["胡陳金枝中學", "Mrs Aw Boon Haw Secondary School", 22.383774, 113.97939],
+      "K58-D040": ["青善遊樂場", "Tsing Sin Playground", 22.38458, 113.980659],
+      "K58-D050": ["置樂花園", "Chi Lok Fa Yuen", 22.387305, 113.980672],
+      "K58-D060": ["屯門官立中學", "Tuen Mun Government Secondary School", 22.39043, 113.978867],
+      "K58-D070": ["輕鐵市中心站", "LR Town Centre Stop", 22.392096, 113.97512],
+      "K58-D080": ["輕鐵屯門站", "LR Tuen Mun Stop", 22.39395, 113.9737],
+      "K58-D090": ["輕鐵建安站", "LR Kin On Stop", 22.394699, 113.970762],
+      "K58-D100": ["輕鐵鳴琴站", "LR Ming Kum Stop", 22.396769, 113.967425],
+      "K58-D110": ["輕鐵石排站", "LR Shek Pai Stop", 22.401983, 113.967883],
+      "K58-D120": ["輕鐵新圍站", "LR San Wai Stop", 22.405404, 113.963966],
+      "K58-D130": ["輕鐵田景站", "LR Tin King Stop", 22.407716, 113.96598],
+      "K58-D140": ["青田遊樂場", "Tsing Tin Playground", 22.405974, 113.967207],
+      "K58-D150": ["建生邨樂生樓", "Lok Sang House, Kin Sang Estate", 22.405169, 113.968901],
+      "K58-D160": ["建生邨泰生樓", "Tai Sang House, Kin Sang Estate", 22.406394, 113.971667],
+      "K58-D170": ["輕鐵麒麟站", "LR Kei Lun Stop", 22.411042, 113.97648],
+      "K58-D180": ["欣田邨", "Yan Tin Estate", 22.414291, 113.977143],
+      "K58-D190": ["港鐵兆康站 (南)", "MTR Siu Hong Station (South)", 22.410378, 113.978607],
+      "K58-D193": ["彩暉花園", "Brilliant Garden", 22.408779, 113.980397],
+      "K58-D196": ["嶺南大學", "Lingnan University", 22.410694, 113.982212],
+      "K58-D200": ["倚嶺南庭", "South Hillcrest", 22.411915, 113.983238],
+      "K58-D210": ["富泰", "Fu Tai", 22.412815, 113.982949],
+      "K58-U010": ["富泰", "Fu Tai", 22.412815, 113.982949],
+      "K58-U020": ["聚康山莊", "Beneville", 22.412004, 113.98378],
+      "K58-U023": ["嶺南大學", "Lingnan University", 22.41059, 113.982387],
+      "K58-U026": ["彩暉花園", "Brilliant Garden", 22.408575, 113.980046],
+      "K58-U030": ["港鐵兆康站 (南)", "MTR Siu Hong Station (South)", 22.410247, 113.978583],
+      "K58-U040": ["兆康苑", "Siu Hong Court", 22.4137, 113.976951],
+      "K58-U050": ["輕鐵麒麟站", "LR Kei Lun Stop", 22.41013, 113.976505],
+      "K58-U060": ["屯門醫院", "Tuen Mun Hospital", 22.408609, 113.975571],
+      "K58-U070": ["青松觀", "Tsing Chung Koon", 22.406276, 113.971935],
+      "K58-U080": ["保良局莊啟程第二小學", "PLK Vicwood K.T. Chong No.2 Primary School", 22.404952, 113.968844],
+      "K58-U090": ["何壽基小學", "Ho Sau Kei Primary School", 22.405728, 113.967008],
+      "K58-U100": ["良景邨", "Leung King Estate", 22.407089, 113.964247],
+      "K58-U110": ["輕鐵新圍站", "LR San Wai Stop", 22.405394, 113.964648],
+      "K58-U120": ["輕鐵石排站", "LR Shek Pai Stop", 22.401886, 113.96805],
+      "K58-U130": ["輕鐵鳴琴站", "LR Ming Kum Stop", 22.396961, 113.967622],
+      "K58-U140": ["輕鐵建安站", "LR Kin On Stop", 22.395021, 113.969976],
+      "K58-U150": ["港鐵屯門站", "MTR Tuen Mun Station", 22.394225, 113.973358],
+      "K58-U160": ["屯門市中心", "Tuen Mun Town Centre", 22.391389, 113.975465],
+      "K58-U170": ["屯門官立中學", "Tuen Mun Government Secondary School", 22.390652, 113.978795],
+      "K58-U180": ["恒順園", "Handsome Court", 22.387795, 113.980743],
+      "K58-U190": ["恒豐園", "Harvest Garden", 22.385271, 113.981071],
+      "K58-U200": ["三聖邨", "Sam Shing Estate", 22.381705, 113.978852],
+      "K58-U215": ["青山灣", "Castle Peak Beach", 22.378923, 113.980763],
+      "K58-U220": ["海景花園", "Seaview Garden", 22.377877, 113.983564],
+      "K58-U230": ["咖啡灣", "Cafeteria Beach", 22.374926, 113.986745],
+      "K58-U240": ["黃金泳灘", "Golden Beach", 22.373785, 113.990848],
+      "K58-U250": ["香港黃金海岸", "Hong Kong Gold Coast", 22.372048, 113.993608],
+      "K58-U260": ["愛琴海岸", "Aegean Coast", 22.371605, 113.9954],
+      "K58-U270": ["掃管笏變電站", "So Kwun Wat Sub-station", 22.373878, 113.996144],
+      "K58-U280": ["掃管笏村", "So Kwun Wat Tsuen", 22.375743, 113.999829],
+      "K58-U290": ["掃管笏", "So Kwun Wat", 22.372023, 114.003593],
+      "K58-U300": ["掃管笏路", "So Kwun Wat Road", 22.374216, 114.002295],
+      "K58-U310": ["管翠路8號", "8 Kwun Chui Road", 22.373699, 113.999513],
+      "K58-U320": ["管翠路", "Kwun Chui Road", 22.375123, 113.997707],
+      "K65-D010": ["流浮山", "Lau Fau Shan", 22.467614, 113.983984],
+      "K65-D020": ["新慶村", "San Hing Tsuen", 22.464164, 113.986741],
+      "K65-D030": ["沙江圍", "Sha Kong Wai", 22.461405, 113.989344],
+      "K65-D040": ["鳳降村", "Fung Kong Tsuen", 22.459151, 113.990515],
+      "K65-D050": ["東頭村", "Tung Tau Tsuen", 22.455926, 113.992509],
+      "K65-D060": ["羅屋村", "Lo Uk Tsuen", 22.452567, 113.994935],
+      "K65-D070": ["錫降圍", "Shek Kong Wai", 22.448769, 113.994128],
+      "K65-D080": ["廈村", "Ha Tsuen", 22.446708, 113.994761],
+      "K65-D090": ["沙洲里村", "Sha Chau Lei Tsuen", 22.446637, 113.997152],
+      "K65-D100": ["天盛苑", "Tin Shing Court", 22.446941, 114.00282],
+      "K65-D110": ["輕鐵坑尾村站", "LR Hang Mei Tsuen Stop", 22.445889, 114.00512],
+      "K65-D120": ["坑尾村", "Hang Mei Tsuen", 22.443903, 114.007678],
+      "K65-D130": ["屏山屏興里", "Ping Hing Lane, Ping Shan", 22.44371, 114.010233],
+      "K65-D140": ["輕鐵屏山站", "LR Ping Shan Stop", 22.443221, 114.012915],
+      "K65-D150": ["輕鐵水邊圍站", "LR Shui Pin Wai Stop", 22.444576, 114.019733],
+      "K65-D160": ["元朗廣場", "Yuen Long Plaza", 22.444576, 114.023787],
+      "K65-D170": ["開心廣場", "Yuen Long Landmark", 22.444469, 114.02828],
+      "K65-D180": ["谷亭街", "Kuk Ting Street", 22.444412, 114.030327],
+      "K65-D190": ["元朗站", "Yuen Long Station", 22.446443, 114.034518],
+      "K65-U010": ["元朗站", "Yuen Long Station", 22.446443, 114.034518],
+      "K65-U020": ["又新街", "Yau San Street", 22.444512, 114.031525],
+      "K65-U030": ["大棠路", "Tai Tong Road", 22.444624, 114.028421],
+      "K65-U040": ["康樂路", "Hong Lok Road", 22.444781, 114.026429],
+      "K65-U050": ["元朗警署", "Yuen Long Police Station", 22.444493, 114.024142],
+      "K65-U060": ["輕鐵水邊圍站", "LR Shui Pin Wai Stop", 22.444493, 114.02119],
+      "K65-U070": ["元朗公園", "Yuen Long Park", 22.444163, 114.018772],
+      "K65-U080": ["朗邊", "Long Bin", 22.44348, 114.014914],
+      "K65-U090": ["屏山屏興里", "Ping Hing Lane, Ping Shan", 22.443597, 114.009912],
+      "K65-U100": ["坑尾村", "Hang Mei Tsuen", 22.443781, 114.007739],
+      "K65-U110": ["輕鐵坑尾村站", "LR Hang Mei Tsuen Stop", 22.445754, 114.004915],
+      "K65-U120": ["天盛苑", "Tin Shing Court", 22.446927, 114.003126],
+      "K65-U130": ["石埗路", "Shek Po Road", 22.446676, 113.998121],
+      "K65-U140": ["沙洲里村", "Sha Chau Lei Tsuen", 22.446069, 113.995464],
+      "K65-U150": ["廈村", "Ha Tsuen", 22.447565, 113.993882],
+      "K65-U160": ["錫降圍", "Shek Kong Wai", 22.449521, 113.994281],
+      "K65-U170": ["羅屋村", "Lo Uk Tsuen", 22.451291, 113.994884],
+      "K65-U180": ["東頭村 (南)", "Tung Tau Tsuen (South)", 22.452949, 113.994668],
+      "K65-U190": ["東頭村 (北)", "Tung Tau Tsuen (North)", 22.456701, 113.991661],
+      "K65-U200": ["鳳降村", "Fung Kong Tsuen", 22.459098, 113.990368],
+      "K65-U210": ["沙江圍", "Sha Kong Wai", 22.461563, 113.988875],
+      "K65-U220": ["新慶村", "San Hing Tsuen", 22.464644, 113.986202],
+      "K65-U230": ["流浮山", "Lau Fau Shan", 22.467614, 113.983984],
+      "K65A-D010": ["流浮山", "Lau Fau Shan", 22.467614, 113.983984],
+      "K65A-D020": ["新慶村", "San Hing Tsuen", 22.464164, 113.986741],
+      "K65A-D030": ["沙江圍", "Sha Kong Wai", 22.461405, 113.989344],
+      "K65A-D040": ["鳳降村", "Fung Kong Tsuen", 22.459151, 113.990515],
+      "K65A-D050": ["東頭村", "Tung Tau Tsuen", 22.455926, 113.992509],
+      "K65A-D060": ["羅屋村", "Lo Uk Tsuen", 22.452567, 113.994935],
+      "K65A-D070": ["錫降圍", "Shek Kong Wai", 22.448769, 113.994128],
+      "K65A-D080": ["廈村", "Ha Tsuen", 22.446708, 113.994761],
+      "K65A-D090": ["沙洲里村", "Sha Chau Lei Tsuen", 22.446637, 113.997152],
+      "K65A-D100": ["天盛苑", "Tin Shing Court", 22.446941, 114.00282],
+      "K65A-D110": ["天水圍站", "Tin Shui Wai Station", 22.44654, 114.003752],
+      "K65A-U010": ["天水圍站", "Tin Shui Wai Station", 22.44654, 114.003752],
+      "K65A-U020": ["天盛苑", "Tin Shing Court", 22.446927, 114.003126],
+      "K65A-U030": ["石埗路", "Shek Po Road", 22.446676, 113.998121],
+      "K65A-U040": ["沙洲里村", "Sha Chau Lei Tsuen", 22.446069, 113.995464],
+      "K65A-U050": ["廈村", "Ha Tsuen", 22.447565, 113.993882],
+      "K65A-U060": ["錫降圍", "Shek Kong Wai", 22.449521, 113.994281],
+      "K65A-U070": ["羅屋村", "Lo Uk Tsuen", 22.451291, 113.994884],
+      "K65A-U080": ["東頭村 (南)", "Tung Tau Tsuen (South)", 22.452949, 113.994668],
+      "K65A-U090": ["東頭村 (北)", "Tung Tau Tsuen (North)", 22.456701, 113.991661],
+      "K65A-U100": ["鳳降村", "Fung Kong Tsuen", 22.459098, 113.990368],
+      "K65A-U110": ["沙江圍", "Sha Kong Wai", 22.461563, 113.988875],
+      "K65A-U120": ["新慶村", "San Hing Tsuen", 22.464644, 113.986202],
+      "K65A-U130": ["流浮山", "Lau Fau Shan", 22.467614, 113.983984],
+      "K66-D010": ["大棠黃泥墩村", "Tai Tong Wong Nai Tun Tsuen", 22.416389, 114.021874],
+      "K66-D020": ["大棠山路", "Tai Tong Shan Road", 22.416206, 114.023897],
+      "K66-D030": ["大棠迴旋處", "Tai Tong Roundabout", 22.418334, 114.02484],
+      "K66-D040": ["華苑", "Wah Yuen", 22.422075, 114.028385],
+      "K66-D050": ["水蕉新村", "Shui Chiu San Tsuen", 22.422537, 114.029929],
+      "K66-D060": ["南坑排", "Nam Hang Pai", 22.422708, 114.031028],
+      "K66-D070": ["南坑村", "Nam Hang Tsuen", 22.424182, 114.032233],
+      "K66-D080": ["紅棗田村", "Hung Tso Tin Tsuen", 22.425711, 114.031115],
+      "K66-D090": ["普盛圍", "Po Shing Wai", 22.427516, 114.029355],
+      "K66-D100": ["崇正公立學校", "Shung Ching School", 22.429939, 114.028569],
+      "K66-D110": ["羅家園", "Law Ka Yuen", 22.432172, 114.028493],
+      "K66-D120": ["深涌村", "Sham Chung Tsuen", 22.433772, 114.028562],
+      "K66-D130": ["禮修村", "Fraser Village", 22.435431, 114.028716],
+      "K66-D140": ["蝶翠峰", "Sereno Verde", 22.437241, 114.029578],
+      "K66-D150": ["恆香製餅廠", "Hang Heung Cake Shop", 22.438369, 114.029448],
+      "K66-D160": ["富達廣場", "Manhattan Plaza", 22.441194, 114.029338],
+      "K66-D170": ["千色廣場", "Citi Mall", 22.442982, 114.027803],
+      "K66-D180": ["安康路", "On Hong Road", 22.443026, 114.023011],
+      "K66-D190": ["元朗大會堂", "Yuen Long Town Hall", 22.443621, 114.022234],
+      "K66-D200": ["水邊圍邨康水樓", "Hong Shui House, Shui Pin Wai Estate", 22.446139, 114.021344],
+      "K66-D210": ["朗屏邨悅屏樓", "Yuet Ping House, Long Ping Estate", 22.447852, 114.022727],
+      "K66-D220": ["惠州學校", "Wai Chow School", 22.449515, 114.025532],
+      "K66-D230": ["朗屏邨珠屏樓", "Chu Ping House, Long Ping Estate", 22.451414, 114.025334],
+      "K66-D240": ["朗屏", "Long Ping", 22.450781, 114.022929],
+      "K66-U010": ["朗屏", "Long Ping", 22.450781, 114.022929],
+      "K66-U020": ["楊屋村", "Yeung Uk Tsuen", 22.451347, 114.025402],
+      "K66-U030": ["屏昌徑", "Ping Cheong Path", 22.447672, 114.023295],
+      "K66-U040": ["元朗盲人安老院", "Yuen Long Home for the Aged Blind", 22.446002, 114.022607],
+      "K66-U050": ["元朗大會堂", "Yuen Long Town Hall", 22.443467, 114.022317],
+      "K66-U060": ["安康路", "On Hong Road", 22.443062, 114.023658],
+      "K66-U070": ["元朗商業中心", "Yuen Long Commercial Centre", 22.44297, 114.027754],
+      "K66-U080": ["富達廣場", "Manhattan Plaza", 22.441204, 114.029402],
+      "K66-U090": ["蝶翠峰", "Sereno Verde", 22.436903, 114.029411],
+      "K66-U100": ["禮修村", "Fraser Village", 22.435406, 114.028768],
+      "K66-U110": ["深涌村", "Sham Chung Tsuen", 22.433697, 114.028588],
+      "K66-U120": ["羅家園", "Law Ka Yuen", 22.4324, 114.028517],
+      "K66-U130": ["崇正公立學校", "Shung Ching School", 22.429789, 114.02861],
+      "K66-U140": ["崇正菜站", "Shung Ching Vegetable Market", 22.427396, 114.029509],
+      "K66-U150": ["老圍", "Lo Wai", 22.425623, 114.031273],
+      "K66-U160": ["振華花園", "Chun Wah Villas", 22.423563, 114.032185],
+      "K66-U170": ["南坑排", "Nam Hang Pai", 22.422655, 114.030895],
+      "K66-U180": ["水蕉新村", "Shui Chiu San Tsuen", 22.422477, 114.02988],
+      "K66-U190": ["華苑", "Wah Yuen", 22.421939, 114.028261],
+      "K66-U200": ["大棠迴旋處", "Tai Tong Roundabout", 22.418366, 114.025655],
+      "K66-U210": ["大棠山路", "Tai Tong Shan Road", 22.416187, 114.023699],
+      "K66-U220": ["大棠黃泥墩村", "Tai Tong Wong Nai Tun Tsuen", 22.416389, 114.021874],
+      "K66A-D025": ["大棠山道", "Tai Tong Shan Road", 22.413544, 114.027721],
+      "K66A-D030": ["大棠迴旋處", "Tai Tong Roundabout", 22.418334, 114.02484],
+      "K66A-D040": ["華苑", "Wah Yuen", 22.422075, 114.028385],
+      "K66A-D050": ["水蕉新村", "Shui Chiu San Tsuen", 22.422537, 114.029929],
+      "K66A-D060": ["南坑排", "Nam Hang Pai", 22.422708, 114.031028],
+      "K66A-D070": ["南坑村", "Nam Hang Tsuen", 22.424182, 114.032233],
+      "K66A-D080": ["紅棗田村", "Hung Tso Tin Tsuen", 22.425711, 114.031115],
+      "K66A-D090": ["普盛圍", "Po Shing Wai", 22.427516, 114.029355],
+      "K66A-D100": ["崇正公立學校", "Shung Ching School", 22.429939, 114.028569],
+      "K66A-D110": ["羅家園", "Law Ka Yuen", 22.432172, 114.028493],
+      "K66A-D120": ["深涌村", "Sham Chung Tsuen", 22.433772, 114.028562],
+      "K66A-D130": ["禮修村", "Fraser Village", 22.435431, 114.028716],
+      "K66A-D140": ["蝶翠峰", "Sereno Verde", 22.437241, 114.029578],
+      "K66A-D150": ["恆香製餅廠", "Hang Heung Cake Shop", 22.438369, 114.029448],
+      "K66A-D160": ["富達廣場", "Manhattan Plaza", 22.441194, 114.029338],
+      "K66A-D170": ["千色廣場", "Citi Mall", 22.442982, 114.027803],
+      "K66A-D180": ["安康路", "On Hong Road", 22.443026, 114.023011],
+      "K66A-D190": ["元朗大會堂", "Yuen Long Town Hall", 22.443621, 114.022234],
+      "K66A-D200": ["水邊圍邨康水樓", "Hong Shui House, Shui Pin Wai Estate", 22.446139, 114.021344],
+      "K66A-D210": ["朗屏邨悅屏樓", "Yuet Ping House, Long Ping Estate", 22.447851, 114.022727],
+      "K66A-D220": ["惠州學校", "Wai Chow School", 22.449515, 114.025532],
+      "K66A-D230": ["朗屏邨珠屏樓", "Chu Ping House, Long Ping Estate", 22.451414, 114.025334],
+      "K66A-D240": ["朗屏", "Long Ping", 22.450781, 114.022929],
+      "K66A-U010": ["朗屏", "Long Ping", 22.450781, 114.022929],
+      "K66A-U020": ["楊屋村", "Yeung Uk Tsuen", 22.451347, 114.025402],
+      "K66A-U030": ["屏昌徑", "Ping Cheong Path", 22.447672, 114.023295],
+      "K66A-U040": ["元朗盲人安老院", "Yuen Long Home for the Aged Blind", 22.446002, 114.022607],
+      "K66A-U050": ["元朗大會堂", "Yuen Long Town Hall", 22.443467, 114.022317],
+      "K66A-U060": ["安康路", "On Hong Road", 22.443062, 114.023658],
+      "K66A-U070": ["元朗商業中心", "Yuen Long Commercial Centre", 22.44297, 114.027754],
+      "K66A-U080": ["富達廣場", "Manhattan Plaza", 22.441204, 114.029402],
+      "K66A-U090": ["蝶翠峰", "Sereno Verde", 22.436903, 114.029411],
+      "K66A-U100": ["禮修村", "Fraser Village", 22.435406, 114.028768],
+      "K66A-U110": ["深涌村", "Sham Chung Tsuen", 22.433697, 114.028588],
+      "K66A-U120": ["羅家園", "Law Ka Yuen", 22.4324, 114.028517],
+      "K66A-U130": ["崇正公立學校", "Shung Ching School", 22.429789, 114.02861],
+      "K66A-U140": ["崇正菜站", "Shung Ching Vegetable Market", 22.427396, 114.029509],
+      "K66A-U150": ["老圍", "Lo Wai", 22.425623, 114.031273],
+      "K66A-U160": ["振華花園", "Chun Wah Villas", 22.423563, 114.032185],
+      "K66A-U170": ["南坑排", "Nam Hang Pai", 22.422655, 114.030895],
+      "K66A-U180": ["水蕉新村", "Shui Chiu San Tsuen", 22.422477, 114.02988],
+      "K66A-U190": ["華苑", "Wah Yuen", 22.421939, 114.028261],
+      "K66A-U200": ["大棠迴旋處", "Tai Tong Roundabout", 22.418366, 114.025655],
+      "K66A-U205": ["大棠山道", "Tai Tong Shan Road", 22.413544, 114.027721],
+      "K68-D010": ["元朗公園", "Yuen Long Park", 22.44193, 114.02007],
+      "K68-D020": ["御豪山莊", "Park Royale", 22.442503, 114.017663],
+      "K68-D030": ["藝典居", "Villa Art Deco", 22.440088, 114.019048],
+      "K68-D040": ["御庭居", "Springdale Villas", 22.440407, 114.021312],
+      "K68-D050": ["元朗游泳池", "Yuen Long Swimming Pool", 22.441497, 114.022139],
+      "K68-D060": ["元朗大會堂", "Yuen Long Town Hall", 22.443644, 114.022164],
+      "K68-D070": ["元朗廣場", "Yuen Long Plaza", 22.444676, 114.023705],
+      "K68-D080": ["元朗安寧路", "Yuen Long On Ning Road", 22.446157, 114.026583],
+      "K68-D090": ["大橋村", "Tai Kiu Tsuen", 22.447538, 114.026826],
+      "K68-D100": ["惠州學校", "Wai Chow School", 22.449497, 114.025532],
+      "K68-D110": ["朗屏邨珠屏樓", "Chu Ping House, Long Ping Estate", 22.451434, 114.025324],
+      "K68-D120": ["朗屏", "Long Ping", 22.450781, 114.022929],
+      "K68-D130": ["橫洲福慶村", "Wang Chau Fuk Hing Tsuen", 22.455166, 114.02403],
+      "K68-D140": ["元朗紡織品", "Yuen Long Textile Co Ltd", 22.45789, 114.023353],
+      "K68-D150": ["大昌行食品加工及物流中心", "DCH Food Processing & Logistics Centre", 22.460236, 114.022242],
+      "K68-D160": ["有生鉛水(熱浸鋅)", "Yau Sang Galvanizers (Hot-Dip) Co Ltd", 22.462306, 114.023412],
+      "K68-D170": ["余仁生中心", "Eu Yan Sang Centre", 22.464968, 114.024783],
+      "K68-D180": ["元朗污水處理廠", "Yuen Long Sewage Treatment Works", 22.465479, 114.026899],
+      "K68-D190": ["雀巢", "Nestle (HK) Ltd", 22.463782, 114.027638],
+      "K68-D200": ["牛尾香港", "Ushio HK Ltd", 22.461655, 114.029313],
+      "K68-U010": ["元朗工業邨", "Yuen Long Industrial Estate", 22.460827, 114.026513],
+      "K68-U011": ["元朗工業邨", "Yuen Long Industrial Estate", 22.460827, 114.026513],
+      "K68-U020": ["凸版資訊卡", "Toppan Forms Card Tech Ltd", 22.462075, 114.028979],
+      "K68-U030": ["雀巢", "Nestle (HK) Ltd", 22.463753, 114.027581],
+      "K68-U040": ["元朗污水處理廠", "Yuen Long Sewage Treatment Works", 22.465525, 114.026843],
+      "K68-U050": ["位元堂藥業大廈", "Wai Yuen Tong Medicine Building", 22.464754, 114.024822],
+      "K68-U060": ["東電化電子零件", "TDK Manufacturing (HK) Co Ltd", 22.462219, 114.023448],
+      "K68-U070": ["凸版印刷", "Toppan Printing Co (HK) Ltd", 22.46039, 114.022169],
+      "K68-U080": ["匯泉國際實業", "Telford International Industries Ltd", 22.45845, 114.023157],
+      "K68-U090": ["橫洲福慶村", "Wang Chau Fuk Hing Tsuen", 22.455119, 114.024092],
+      "K68-U100": ["朗屏", "Long Ping", 22.450781, 114.022929],
+      "K68-U110": ["楊屋村", "Yeung Uk Tsuen", 22.451379, 114.025576],
+      "K68-U120": ["屏昌徑", "Ping Cheong Path", 22.447648, 114.023001],
+      "K68-U130": ["元朗盲人安老院", "Yuen Long Home for the Aged Blind", 22.446002, 114.022607],
+      "K68-U140": ["聿修堂", "Lut Sau Hall", 22.442588, 114.022245],
+      "K68-U150": ["元朗劇院", "Yuen Long Theatre", 22.441306, 114.02224],
+      "K68-U160": ["銀田花園", "Silver Field Garden", 22.43953, 114.02226],
+      "K68-U170": ["南元朗官立小學", "South Yuen Long Government Primary School", 22.438801, 114.02024],
+      "K73-D010": ["元朗西", "Yuen Long West", 22.445181, 114.024919],
+      "K73-D020": ["元朗安寧路", "Yuen Long On Ning Road", 22.446162, 114.026731],
+      "K73-D030": ["大橋村", "Tai Kiu Tsuen", 22.447489, 114.026856],
+      "K73-D040": ["惠州學校", "Wai Chow School", 22.449497, 114.02552],
+      "K73-D050": ["朗屏邨珠屏樓", "Chu Ping House, Long Ping Estate", 22.451408, 114.025329],
+      "K73-D070": ["朗屏", "Long Ping", 22.450781, 114.022929],
+      "K73-D080": ["鳳池村", "Fung Chi Tsuen", 22.448299, 114.018562],
+      "K73-D090": ["輕鐵天慈站", "LR Tin Tsz Stop", 22.453358, 114.00589],
+      "K73-D100": ["天水圍游泳池", "Tin Shui Wai Swimming Pool", 22.455038, 114.007159],
+      "K73-D110": ["天龍路景湖居", "Kenswood Court, Tin Lung Road", 22.458987, 114.005282],
+      "K73-D120": ["天葵路麗湖居", "Lynwood Court, Tin Kwai Road", 22.460486, 114.004634],
+      "K73-D130": ["天晴邨晴雲樓", "Ching Wan House, Tin Ching Estate", 22.463375, 114.00392],
+      "K73-D140": ["天富苑能富閣", "Nang Fu House, Tin Fu Court", 22.465398, 114.000072],
+      "K73-D150": ["天澤邨", "Tin Chak Estate", 22.468127, 113.999183],
+      "K73-D160": ["天恆", "Tin Heng", 22.469006, 113.999661],
+      "K73-U010": ["天恆", "Tin Heng", 22.469006, 113.999661],
+      "K73-U020": ["天逸邨逸潭樓", "Yat Tam House, Tin Yat Estate", 22.468098, 113.999163],
+      "K73-U025": ["天恩", "Tin Yan", 22.462566, 113.996295],
+      "K73-U030": ["天逸邨逸洋樓", "Yat Yeung House, Tin Yat Estate", 22.465511, 114.00016],
+      "K73-U040": ["天晴邨晴碧樓", "Ching Pik House, Tin Ching Estate", 22.464482, 114.003129],
+      "K73-U045": ["天悅邨", "Tin Yuet Estate", 22.462045, 113.999639],
+      "K73-U050": ["香港青年協會李兆基書院", "HKFYG Lee Shau Kee College", 22.463253, 114.004136],
+      "K73-U060": ["天葵路美湖居", "Maywood Court, Tin Kwai Road", 22.46082, 114.004565],
+      "K73-U070": ["天城路景湖居", "Kenswood Court, Tin Shing Road", 22.457444, 114.005577],
+      "K73-U080": ["天慈邨", "Tin Tsz Estate", 22.453279, 114.006118],
+      "K73-U090": ["鳳池村", "Fung Chi Tsuen", 22.44845, 114.018634],
+      "K73-U100": ["朗屏", "Long Ping", 22.450781, 114.022929],
+      "K73-U110": ["元朗盲人安老院", "Yuen Long Home for the Aged Blind", 22.446002, 114.022607],
+      "K73-U120": ["元朗西", "Yuen Long West", 22.445181, 114.024919],
+      "K74-D010": ["東成里", "Tung Shing Lei", 22.444369, 114.043667],
+      "K74-D020": ["東華三院馬振玉中學", "TWGHs C.Y.Ma Memorial College", 22.444039, 114.043944],
+      "K74-D030": ["大橋村", "Tai Kiu Tsuen", 22.447487, 114.026853],
+      "K74-D040": ["惠州學校", "Wai Chow School", 22.449502, 114.025527],
+      "K74-D050": ["朗屏邨珠屏樓", "Chu Ping House, Long Ping Estate", 22.451421, 114.025317],
+      "K74-D060": ["朗屏", "Long Ping", 22.450549, 114.022688],
+      "K74-D070": ["鳳池村", "Fung Chi Tsuen", 22.448256, 114.018583],
+      "K74-D080": ["輕鐵天慈站", "LR Tin Tsz Stop", 22.45321, 114.005918],
+      "K74-D090": ["天水圍公園", "Tin Shui Wai Park", 22.454616, 114.002637],
+      "K74-D100": ["天華邨", "Tin Wah Estate", 22.460285, 113.997021],
+      "K74-D110": ["天悅邨", "Tin Yuet Estate", 22.462045, 113.999639],
+      "K74-U001": ["天水圍市中心", "Tin Shui Wai Town Centre", 22.458553, 114.001415],
+      "K74-U002": ["天水圍市中心", "Tin Shui Wai Town Centre", 22.458332, 114.001471],
+      "K74-U004": ["天頌苑頌棋閣", "Chung Ki House Tin Chung Court", 22.461849, 114.000382],
+      "K74-U007": ["天頌苑", "Tin Chung Court", 22.460735, 113.997158],
+      "K74-U010": ["天瑞", "Tin Shui", 22.455322, 113.998689],
+      "K74-U011": ["天瑞", "Tin Shui", 22.45677, 113.999096],
+      "K74-U020": ["天水圍公園", "Tin Shui Wai Park", 22.454452, 114.003146],
+      "K74-U030": ["天慈邨", "Tin Tsz Estate", 22.453288, 114.006135],
+      "K74-U040": ["鳳池村", "Fung Chi Tsuen", 22.448467, 114.018601],
+      "K74-U050": ["朗屏", "Long Ping", 22.450549, 114.022688],
+      "K74-U060": ["元朗盲人安老院", "Yuen Long Home for the Aged Blind", 22.445968, 114.022572],
+      "K74-U070": ["元朗廣場", "Yuen Long Plaza", 22.44467, 114.023718],
+      "K74-U080": ["開心廣場", "Yuen Long Landmark", 22.4444, 114.02836],
+      "K74-U090": ["港鐵元朗站", "MTR Yuen Long Station", 22.446625, 114.034944],
+      "K74-U100": ["博愛醫院", "Pok Oi Hospital", 22.444787, 114.040379],
+      "K75A-D010": ["輕鐵洪水橋站", "LR Hung Shui Kiu Stop", 22.433489, 113.99772],
+      "K75A-D020": ["鄉事委員會", "Rural Committee", 22.432897, 113.992837],
+      "K75A-D030": ["田心", "Tin Sam", 22.434526, 113.992613],
+      "K75A-D040": ["新李屋村", "San Lee Uk Tsuen", 22.436504, 113.991851],
+      "K75A-D050": ["新生村", "San Sang Tsuen", 22.439615, 113.991583],
+      "K75A-D060": ["李屋村", "Lee Uk Tsuen", 22.443545, 113.991309],
+      "K75A-D070": ["新屋村", "San Uk Tsuen", 22.445107, 113.992349],
+      "K75A-D080": ["廈村市", "Ha Tsuen Shi", 22.446257, 113.993342],
+      "K75A-D090": ["廈村", "Ha Tsuen", 22.446708, 113.994761],
+      "K75A-D100": ["沙洲里村", "Sha Chau Lei Tsuen", 22.446637, 113.997152],
+      "K75A-D110": ["天盛苑", "Tin Shing Court", 22.446928, 114.002891],
+      "K75A-U010": ["天水圍站", "Tin Shui Wai Station", 22.44654, 114.003752],
+      "K75A-U011": ["天水圍站", "Tin Shui Wai Station", 22.44654, 114.003752],
+      "K75A-U020": ["天盛苑", "Tin Shing Court", 22.446839, 114.00307],
+      "K75A-U030": ["石埗村", "Shek Po Tsuen", 22.440307, 113.998965],
+      "K75P-D010": ["輕鐵洪水橋站", "LR Hung Shui Kiu Stop", 22.433889, 113.997633],
+      "K75P-D020": ["洪水橋巴士廠", "Hung Shui Kiu Bus Depot", 22.436081, 113.99985],
+      "K75P-D030": ["洪福邨", "Hung Fuk Estate", 22.437436, 113.999028],
+      "K75P-D040": ["石埗村", "Shek Po Tsuen", 22.440381, 113.998406],
+      "K75P-D050": ["天盛苑", "Tin Shing Court", 22.446897, 114.002789],
+      "K75P-D060": ["天水圍警署", "Tin Shui Wai Police Station", 22.449461, 114.002956],
+      "K75P-D070": ["賞湖居", "Sherwood Court", 22.452539, 114.002228],
+      "K75P-D080": ["天水圍公園", "Tin Shui Wai Park", 22.454522, 114.002736],
+      "K75P-U010": ["天瑞", "Tin Shui", 22.455356, 113.998975],
+      "K75P-U011": ["天瑞", "Tin Shui", 22.455356, 113.998975],
+      "K75P-U020": ["天水圍公園", "Tin Shui Wai Park", 22.454494, 114.003128],
+      "K75P-U030": ["天耀邨耀盛樓", "Yiu Shing House, Tin Yiu Estate", 22.452347, 114.002244],
+      "K75P-U040": ["輕鐵天耀站", "LR Tin Yiu Stop", 22.450039, 114.002836],
+      "K75P-U050": ["天盛苑", "Tin Shing Court", 22.446917, 114.003097],
+      "K75P-U060": ["石埗路", "Shek Po Road", 22.446711, 113.998247],
+      "K75P-U070": ["沙洲里村", "Sha Chau Lei Tsuen", 22.446108, 113.995617],
+      "K75P-U080": ["廈村市", "Ha Tsuen Shi", 22.446186, 113.993353],
+      "K75P-U090": ["新屋村", "San Uk Tsuen", 22.445111, 113.992378],
+      "K75P-U100": ["李屋村", "Lee Uk Tsuen", 22.443717, 113.991383],
+      "K75P-U110": ["新生村", "San Sang Tsuen", 22.440183, 113.991708],
+      "K75P-U120": ["新李屋村", "San Lee Uk Tsuen", 22.436125, 113.992242],
+      "K75P-U130": ["田心", "Tin Sam", 22.433431, 113.992694],
+      "K75P-U140": ["鄉事委員會", "Rural Committee", 22.431597, 113.992822],
+      "K75S-D010": ["洪福邨", "Hung Fuk Estate", 22.437436, 113.999028],
+      "K75S-D020": ["石埗村", "Shek Po Tsuen", 22.440381, 113.998406],
+      "K75S-D030": ["天盛苑", "Tin Shing Court", 22.446897, 114.002789],
+      "K75S-U010": ["天水圍站", "Tin Shui Wai Station", 22.44654, 114.003752],
+      "K75S-U011": ["天水圍站", "Tin Shui Wai Station", 22.44654, 114.003752],
+      "K75S-U020": ["天盛苑", "Tin Shing Court", 22.446839, 114.00307],
+      "K75S-U030": ["石埗村", "Shek Po Tsuen", 22.440307, 113.998965],
+      "K75S-U040": ["洪水橋巴士廠", "Hung Shui Kiu Bus Depot", 22.436081, 113.99985],
+      "K76-D010": ["天水圍站", "Tin Shui Wai Station", 22.446556, 114.003731],
+      "K76-D020": ["天恩邨", "Tin Yan Estate", 22.464592, 113.99725],
+      "K76-D030": ["天澤邨", "Tin Chak Estate", 22.468061, 113.999058],
+      "K76-D040": ["天恆", "Tin Heng", 22.469006, 113.999661],
+      "K76-U010": ["天恆", "Tin Heng", 22.469006, 113.999661],
+      "K76-U020": ["天逸邨逸潭樓", "Yat Tam House, Tin Yat Estate", 22.468178, 113.999383],
+      "K76-U030": ["天富苑欣富閣", "Yan Fu House, Tin Fu Court", 22.464353, 113.997442],
+      "K76-U040": ["天盛苑", "Tin Shing Court", 22.446864, 114.002819],
+      "K76-U050": ["天水圍站", "Tin Shui Wai Station", 22.446556, 114.003731],
+      "K76S-D010": ["天水圍站", "Tin Shui Wai Station", 22.446556, 114.003731],
+      "K76S-D020": ["天恩邨", "Tin Yan Estate", 22.464592, 113.99725],
+      "K76S-D030": ["天澤邨", "Tin Chak Estate", 22.468061, 113.999058],
+      "K76S-D040": ["輕鐵濕地公園站", "LR Wetland Park Stop", 22.469919, 114.002782],
+      "K76S-D050": ["濕地公園路(近天葵路)", "Wetland Park Road (near Tin Kwai Road)", 22.466018, 114.006408],
+      "K76S-U010": ["濕地公園路(近天葵路)", "Wetland Park Road (near Tin Kwai Road)", 22.465762, 114.006304],
+      "K76S-U015": ["輕鐵濕地公園站", "LR Wetland Park Stop", 22.469204, 114.002755],
+      "K76S-U020": ["天逸邨逸潭樓", "Yat Tam House, Tin Yat Estate", 22.468178, 113.999383],
+      "K76S-U030": ["天富苑欣富閣", "Yan Fu House, Tin Fu Court", 22.464353, 113.997442],
+      "K76S-U040": ["天盛苑", "Tin Shing Court", 22.446864, 114.002819]
+    };
+
+    // Official MTR Bus Route Stop Sequences (O = Outbound, I = Inbound, ordered by STATION_SEQNO)
+    const MTR_BUS_ROUTE_STOPS_DATA = {
+      "506": {"O": ["506-U010", "506-U020", "506-U030", "506-U040", "506-U050", "506-U060", "506-U070", "506-U080", "506-U090", "506-U100", "506-U110", "506-U120"], "I": ["506-D010", "506-D020", "506-D030", "506-D040", "506-D050", "506-D060", "506-D070", "506-D080", "506-D090", "506-D100", "506-D110", "506-D120", "506-D130", "506-D140"]},
+      "506-1": {"O": ["506-U045", "506-U050", "506-U060", "506-U070", "506-U075"]},
+      "K12": {"O": ["K12-U010", "K12-U020", "K12-U030"], "I": ["K12-D010", "K12-D020", "K12-D030", "K12-D040"]},
+      "K14": {"O": ["K14-D010", "K14-D020", "K14-D030"]},
+      "K17": {"O": ["K17-U010", "K17-U020", "K17-U030", "K17-U040"], "I": ["K17-D010", "K17-D020", "K17-D030"]},
+      "K18": {"O": ["K18-U010", "K18-D010", "K18-D020", "K18-D030"]},
+      "K51": {"O": ["K51-U010", "K51-U020", "K51-U030", "K51-U040", "K51-U050", "K51-U065", "K51-U070", "K51-U080", "K51-U090", "K51-U100", "K51-U110", "K51-U120", "K51-U130", "K51-U140", "K51-U150", "K51-U160", "K51-U170", "K51-U180", "K51-U190", "K51-U200", "K51-U205", "K51-U210", "K51-U220", "K51-U230", "K51-U240", "K51-U250"], "I": ["K51-D010", "K51-D020", "K51-D030", "K51-D040", "K51-D050", "K51-D055", "K51-D060", "K51-D070", "K51-D080", "K51-D090", "K51-D100", "K51-D110", "K51-D120", "K51-D130", "K51-D140", "K51-D160", "K51-D170", "K51-D180", "K51-D190", "K51-D200", "K51-D210", "K51-D220", "K51-D230", "K51-D240", "K51-D250", "K51-D260", "K51-D270", "K51-D280", "K51-D290"]},
+      "K51-1": {"O": ["K51-U010", "K51-U020", "K51-U030", "K51-U040", "K51-U050"]},
+      "K51-2": {"O": ["K51-D250", "K51-D260", "K51-D270", "K51-D280", "K51-D290"]},
+      "K51A": {"O": ["K51A-U010", "K51A-U020", "K51A-U030", "K51A-U040", "K51A-U050", "K51A-U060", "K51A-U070", "K51A-U080", "K51A-U090", "K51A-U100", "K51A-U110", "K51A-U120", "K51A-U130", "K51A-U140", "K51A-U150", "K51A-U160", "K51A-U170", "K51A-U180", "K51A-U190", "K51A-U200", "K51A-U210", "K51A-U220", "K51A-U230", "K51A-U240", "K51A-U250"], "I": ["K51A-D010", "K51A-D020", "K51A-D030", "K51A-D040", "K51A-D050", "K51A-D060", "K51A-D070", "K51A-D080", "K51A-D090", "K51A-D100", "K51A-D110", "K51A-D120", "K51A-D140", "K51A-D150", "K51A-D160", "K51A-D170", "K51A-D180", "K51A-D190", "K51A-D200", "K51A-D210", "K51A-D220", "K51A-D230", "K51A-D240", "K51A-D250", "K51A-D260", "K51A-D270"]},
+      "K52": {"O": ["K52-NU010", "K52-NU020", "K52-NU030", "K52-NU040", "K52-NU050", "K52-NU060", "K52-NU070", "K52-NU080", "K52-NU090", "K52-NU100", "K52-NU110", "K52-NU120", "K52-NU140", "K52-NU150", "K52-NU160", "K52-NU170", "K52-NU180", "K52-NU190", "K52-NU200", "K52-NU210", "K52-NU220", "K52-NU230", "K52-NU240", "K52-NU250", "K52-NU260", "K52-NU270", "K52-NU280", "K52-NU290", "K52-NU300", "K52-NU310"], "I": ["K52-ND010", "K52-ND020", "K52-ND030", "K52-ND040", "K52-ND050", "K52-ND060", "K52-ND070", "K52-ND080", "K52-ND090", "K52-ND100", "K52-ND110", "K52-ND120", "K52-ND130", "K52-ND140", "K52-ND150", "K52-ND160", "K52-ND170", "K52-ND180", "K52-ND190", "K52-ND200", "K52-ND210", "K52-ND220", "K52-ND230", "K52-ND240", "K52-ND250", "K52-ND260", "K52-ND270", "K52-ND280", "K52-ND290", "K52-ND300"]},
+      "K52-1": {"O": ["K52-NU140", "K52-NU150", "K52-NU160", "K52-NU170", "K52-NU180", "K52-NU190", "K52-NU200", "K52-NU210", "K52-NU220", "K52-NU230", "K52-NU240", "K52-NU250", "K52-NU260", "K52-NU270", "K52-NU280", "K52-NU290", "K52-NU300", "K52-NU310"]},
+      "K52A": {"O": ["K52A-U010", "K52A-U015", "K52A-U020", "K52A-U030", "K52A-U040", "K52A-U050", "K52A-U060", "K52A-U070", "K52A-U080", "K52A-U090", "K52A-U100", "K52A-U110", "K52A-U120", "K52A-U130", "K52A-U140", "K52A-U150", "K52A-U160", "K52A-U170", "K52A-U180"], "I": ["K52A-D010", "K52A-D020", "K52A-D030", "K52A-D040", "K52A-D050", "K52A-D060", "K52A-D070", "K52A-D080", "K52A-D090", "K52A-D100", "K52A-D110", "K52A-D120", "K52A-D130", "K52A-D140", "K52A-D150", "K52A-D160", "K52A-D170", "K52A-D180", "K52A-D190"]},
+      "K52P": {"O": ["K52P-D010", "K52P-D020", "K52P-D030", "K52P-D040", "K52P-D050", "K52P-D060", "K52P-D070", "K52P-D080", "K52P-D090", "K52P-D100", "K52P-D110", "K52P-D120", "K52P-D130", "K52P-D140", "K52P-D150", "K52P-D160", "K52P-D170", "K52P-D180", "K52P-D190", "K52P-D200", "K52P-D210", "K52P-D220", "K52P-D230", "K52P-D240", "K52P-D250"]},
+      "K53": {"O": ["K53-U010", "K53-U020", "K53-U030", "K53-U040", "K53-U050", "K53-U060", "K53-U070", "K53-U080", "K53-U090", "K53-U100", "K53-U110", "K53-U120", "K53-U130", "K53-U140", "K53-D010", "K53-D015", "K53-D020", "K53-D030", "K53-D040", "K53-D050", "K53-D060", "K53-D070", "K53-D080", "K53-D090", "K53-D100", "K53-D110", "K53-D120", "K53-D130", "K53-D140", "K53-D150", "K53-D160", "K53-U011"]},
+      "K53S": {"O": ["K53S-U010", "K53S-U020", "K53S-U030", "K53S-U040"]},
+      "K54": {"O": ["K54-U010", "K54-U020", "K54-U030", "K54-U040", "K54-U050", "K54-U060", "K54-U070", "K54-D010", "K54-D020", "K54-D030", "K54-D040", "K54-D050", "K54-D060", "K54-D070"]},
+      "K54A": {"O": ["K54A-U010", "K54A-U020", "K54A-U030", "K54A-U040", "K54A-U050"], "I": ["K54A-D010", "K54A-D020", "K54A-D030", "K54A-D040", "K54A-D050"]},
+      "K58": {"O": ["K58-U010", "K58-U020", "K58-U023", "K58-U026", "K58-U030", "K58-U040", "K58-U050", "K58-U060", "K58-U070", "K58-U080", "K58-U090", "K58-U100", "K58-U110", "K58-U120", "K58-U130", "K58-U140", "K58-U150", "K58-U160", "K58-U170", "K58-U180", "K58-U190", "K58-U200", "K58-U215", "K58-U220", "K58-U230", "K58-U240", "K58-U250", "K58-U260", "K58-U270", "K58-U280", "K58-U290", "K58-U300", "K58-U310", "K58-U320"], "I": ["K58-D001", "K58-D002", "K58-D003", "K58-D004", "K58-D005", "K58-D006", "K58-D007", "K58-D008", "K58-D009", "K58-D011", "K58-D012", "K58-D020", "K58-D030", "K58-D040", "K58-D050", "K58-D060", "K58-D070", "K58-D080", "K58-D090", "K58-D100", "K58-D110", "K58-D120", "K58-D130", "K58-D140", "K58-D150", "K58-D160", "K58-D170", "K58-D180", "K58-D190", "K58-D193", "K58-D196", "K58-D200", "K58-D210"]},
+      "K65": {"O": ["K65-U010", "K65-U020", "K65-U030", "K65-U040", "K65-U050", "K65-U060", "K65-U070", "K65-U080", "K65-U090", "K65-U100", "K65-U110", "K65-U120", "K65-U130", "K65-U140", "K65-U150", "K65-U160", "K65-U170", "K65-U180", "K65-U190", "K65-U200", "K65-U210", "K65-U220", "K65-U230"], "I": ["K65-D010", "K65-D020", "K65-D030", "K65-D040", "K65-D050", "K65-D060", "K65-D070", "K65-D080", "K65-D090", "K65-D100", "K65-D110", "K65-D120", "K65-D130", "K65-D140", "K65-D150", "K65-D160", "K65-D170", "K65-D180", "K65-D190"]},
+      "K65A": {"O": ["K65A-U010", "K65A-U020", "K65A-U030", "K65A-U040", "K65A-U050", "K65A-U060", "K65A-U070", "K65A-U080", "K65A-U090", "K65A-U100", "K65A-U110", "K65A-U120", "K65A-U130"], "I": ["K65A-D010", "K65A-D020", "K65A-D030", "K65A-D040", "K65A-D050", "K65A-D060", "K65A-D070", "K65A-D080", "K65A-D090", "K65A-D100", "K65A-D110"]},
+      "K66": {"O": ["K66-U010", "K66-U020", "K66-U030", "K66-U040", "K66-U050", "K66-U060", "K66-U070", "K66-U080", "K66-U090", "K66-U100", "K66-U110", "K66-U120", "K66-U130", "K66-U140", "K66-U150", "K66-U160", "K66-U170", "K66-U180", "K66-U190", "K66-U200", "K66-U210", "K66-U220"], "I": ["K66-D010", "K66-D020", "K66-D030", "K66-D040", "K66-D050", "K66-D060", "K66-D070", "K66-D080", "K66-D090", "K66-D100", "K66-D110", "K66-D120", "K66-D130", "K66-D140", "K66-D150", "K66-D160", "K66-D170", "K66-D180", "K66-D190", "K66-D200", "K66-D210", "K66-D220", "K66-D230", "K66-D240"]},
+      "K66-1": {"O": ["K66-D010", "K66-D020", "K66-D030", "K66-D040", "K66-D050", "K66-D060", "K66-D070", "K66-D080", "K66-D090", "K66-D100", "K66-D110", "K66-D120", "K66-D130", "K66-D140", "K66-D150", "K66-D160", "K66-D170", "K66-D180", "K66-D190", "K66-D200", "K66-D210"]},
+      "K66-2": {"O": ["K66-D010", "K66-D020", "K66-D030", "K66-D040", "K66-D050", "K66-D060", "K66-D070", "K66-D080", "K66-D090", "K66-D100", "K66-D110", "K66-D120", "K66-D130", "K66-D140", "K66-D150", "K66-D160", "K66-D170", "K66-D180"]},
+      "K66-3": {"O": ["K66-D060", "K66-D070", "K66-D080", "K66-D090", "K66-D100", "K66-D110", "K66-D120", "K66-D130", "K66-D140", "K66-D150", "K66-D160", "K66-D170", "K66-D180", "K66-D190", "K66-D200", "K66-D210", "K66-D220", "K66-D230", "K66-D240"]},
+      "K66A": {"O": ["K66A-U010", "K66A-U020", "K66A-U030", "K66A-U040", "K66A-U050", "K66A-U060", "K66A-U070", "K66A-U080", "K66A-U090", "K66A-U100", "K66A-U110", "K66A-U120", "K66A-U130", "K66A-U140", "K66A-U150", "K66A-U160", "K66A-U170", "K66A-U180", "K66A-U190", "K66A-U200", "K66A-U205"], "I": ["K66A-D025", "K66A-D030", "K66A-D040", "K66A-D050", "K66A-D060", "K66A-D070", "K66A-D080", "K66A-D090", "K66A-D100", "K66A-D110", "K66A-D120", "K66A-D130", "K66A-D140", "K66A-D150", "K66A-D160", "K66A-D170", "K66A-D180", "K66A-D190", "K66A-D200", "K66A-D210", "K66A-D220", "K66A-D230", "K66A-D240"]},
+      "K68": {"O": ["K68-U010", "K68-U020", "K68-U030", "K68-U040", "K68-U050", "K68-U060", "K68-U070", "K68-U080", "K68-U090", "K68-U100", "K68-U110", "K68-U120", "K68-U130", "K68-U140", "K68-U150", "K68-U160", "K68-U170", "K68-D010", "K68-D020", "K68-D030", "K68-D040", "K68-D050", "K68-D060", "K68-D070", "K68-D080", "K68-D090", "K68-D100", "K68-D110", "K68-D120", "K68-D130", "K68-D140", "K68-D150", "K68-D160", "K68-D170", "K68-D180", "K68-D190", "K68-D200", "K68-U011"]},
+      "K68-1": {"O": ["K68-U160", "K68-U170", "K68-D010", "K68-D020", "K68-D030", "K68-D040", "K68-D050", "K68-D060", "K68-D070", "K68-D080", "K68-D090", "K68-D100", "K68-D110", "K68-D120", "K68-D130", "K68-D140", "K68-D150", "K68-D160", "K68-D170", "K68-D180", "K68-D190", "K68-D200", "K68-U011"]},
+      "K68-2": {"O": ["K68-D070", "K68-D080", "K68-D090", "K68-D100", "K68-D110", "K68-D120", "K68-D130", "K68-D140", "K68-D150", "K68-D160", "K68-D170", "K68-D180", "K68-D190", "K68-D200", "K68-U011"]},
+      "K68-3": {"O": ["K68-D090", "K68-D100", "K68-D110", "K68-D120", "K68-D130", "K68-D140", "K68-D150", "K68-D160", "K68-D170", "K68-D180", "K68-D190", "K68-D200", "K68-U011"]},
+      "K68-4": {"O": ["K68-U010", "K68-U020", "K68-U030", "K68-U040", "K68-U050", "K68-U060", "K68-U070", "K68-U080", "K68-U090", "K68-U100", "K68-U110", "K68-D090"]},
+      "K73": {"O": ["K73-U010", "K73-U020", "K73-U030", "K73-U040", "K73-U050", "K73-U060", "K73-U070", "K73-U080", "K73-U090", "K73-U100", "K73-U110", "K73-U120"], "I": ["K73-D010", "K73-D020", "K73-D030", "K73-D040", "K73-D050", "K73-D070", "K73-D080", "K73-D090", "K73-D100", "K73-D110", "K73-D120", "K73-D130", "K73-D140", "K73-D150", "K73-D160"]},
+      "K73-1": {"O": ["K73-U025", "K73-U045", "K73-U060", "K73-U070", "K73-U080", "K73-U090", "K73-U100", "K73-U110", "K73-U120"]},
+      "K73-2": {"O": ["K73-U050", "K73-U060", "K73-U070", "K73-U080", "K73-U090", "K73-U100", "K73-U110", "K73-U120"]},
+      "K74": {"O": ["K74-U001", "K74-U004", "K74-U007", "K74-U010", "K74-U020", "K74-U030", "K74-U040", "K74-U050", "K74-U060", "K74-U070", "K74-U080", "K74-U090", "K74-U100", "K74-D010", "K74-D020", "K74-D030", "K74-D040", "K74-D050", "K74-D060", "K74-D070", "K74-D080", "K74-D090", "K74-U011", "K74-D100", "K74-D110", "K74-U002"]},
+      "K75A": {"O": ["K75A-U010", "K75A-U020", "K75A-U030", "K75A-D010", "K75A-D020", "K75A-D030", "K75A-D040", "K75A-D050", "K75A-D060", "K75A-D070", "K75A-D080", "K75A-D090", "K75A-D100", "K75A-D110", "K75A-U011"]},
+      "K75P": {"O": ["K75P-U010", "K75P-U020", "K75P-U030", "K75P-U040", "K75P-U050", "K75P-U060", "K75P-U070", "K75P-U080", "K75P-U090", "K75P-U100", "K75P-U110", "K75P-U120", "K75P-U130", "K75P-U140", "K75P-D010", "K75P-D020", "K75P-D030", "K75P-D040", "K75P-D050", "K75P-D060", "K75P-D070", "K75P-D080", "K75P-U011"]},
+      "K75P1": {"O": ["K75P-D020", "K75P-D030", "K75P-D040", "K75P-D050", "K75P-D060", "K75P-D070", "K75P-D080", "K75P-U011"]},
+      "K75S": {"O": ["K75S-U010", "K75S-U020", "K75S-U030", "K75S-U040", "K75S-D010", "K75S-D020", "K75S-D030", "K75S-U011"]},
+      "K75S1": {"O": ["K75S-U040", "K75S-D010", "K75S-D020", "K75S-D030", "K75S-U011"]},
+      "K76": {"O": ["K76-U010", "K76-U020", "K76-U030", "K76-U040", "K76-U050"], "I": ["K76-D010", "K76-D020", "K76-D030", "K76-D040"]},
+      "K76S": {"O": ["K76S-U010", "K76S-U015", "K76S-U020", "K76S-U030", "K76S-U040"], "I": ["K76S-D010", "K76S-D020", "K76S-D030", "K76S-D040", "K76S-D050"]}
     };
 
     // Agency color & styling metadata
@@ -894,7 +1664,8 @@
       kmbStopMap: new Map(),
       ctbStopCache: new Map(),     // Dynamic cache for CTB stop ID -> stop metadata
       ctbStopInFlight: new Map(),  // Deduplicate concurrent CTB stop fetches
-      mtrBusStopMap: new Map(),    // busStopId -> { tc, en, lat, lng, routeId, dir, seq }
+      mtrBusStopMap: new Map(),    // UPPER(busStopId) -> { id, agency, tc, en, lat, lng }
+      mtrBusRouteStops: new Map(), // UPPER(routeId) -> { O: [stopId...], I: [stopId...] }
       nearestAll: [],              // All stops sorted by distance
       map: null,
       mapLayerKey: null,
@@ -1244,15 +2015,41 @@
       text.textContent = `已載入 ${total.toLocaleString()} 站點`;
     }
 
+    function hydrateMtrBusStaticData() {
+      if (state.mtrBusStopMap.size === 0 && typeof MTR_BUS_STOPS_DATA === 'object') {
+        for (const [sid, info] of Object.entries(MTR_BUS_STOPS_DATA)) {
+          const upperId = sid.toUpperCase();
+          state.mtrBusStopMap.set(upperId, {
+            id: sid,
+            agency: 'MTRB',
+            tc: info[0],
+            en: info[1],
+            lat: info[2],
+            lng: info[3]
+          });
+        }
+      }
+      if (state.mtrBusRouteStops.size === 0 && typeof MTR_BUS_ROUTE_STOPS_DATA === 'object') {
+        for (const [rt, dirs] of Object.entries(MTR_BUS_ROUTE_STOPS_DATA)) {
+          state.mtrBusRouteStops.set(rt.toUpperCase(), {
+            O: Array.isArray(dirs.O) ? dirs.O.map((s) => s.toUpperCase()) : [],
+            I: Array.isArray(dirs.I) ? dirs.I.map((s) => s.toUpperCase()) : []
+          });
+        }
+      }
+      state.dataLoaded.mtrBus = state.mtrBusStopMap.size > 0;
+    }
+
     async function loadAllTransitStops() {
       const statusText = document.getElementById('dataStatusText');
       if (statusText) statusText.textContent = '載入站點中...';
 
-      // Always start with static MTR & LRT stops immediately
+      // Always hydrate static MTR, LRT & MTR Bus stop directories immediately
+      hydrateMtrBusStaticData();
       const railStops = buildStaticRailStops();
       state.allStops = [...railStops];
 
-      // Fetch KMB, CTB, and MTR Bus stop datasets concurrently
+      // Fetch KMB, CTB, and (if CORS permits) live MTR Bus CSV concurrently
       const [kmbRes, ctbRes, mtrBusCsvRes] = await Promise.allSettled([
         fetchJson(API.KMB_STOPS, 15000),
         fetchJson(API.CTB_STOPS, 15000),
@@ -1264,27 +2061,46 @@
       if (mtrBusCsvRes.status === 'fulfilled' && mtrBusCsvRes.value) {
         try {
           const rows = parseCsvRows(mtrBusCsvRes.value);
-          state.mtrBusStopMap.clear();
-          for (const r of rows) {
-            const stopId = r.STATION_ID || r.BUS_STOP_ID || r.STOP_ID || '';
-            if (!stopId) continue;
-            const tc = r.STATION_NAME_CHI || r.BUS_STOP_NAME_CHI || r.CHINESE_NAME || r.NAME_TC || stopId;
-            const en = r.STATION_NAME_ENG || r.BUS_STOP_NAME_ENG || r.ENGLISH_NAME || r.NAME_EN || tc;
-            const lat = parseFloat(r.LATITUDE || r.LAT || '');
-            const lng = parseFloat(r.LONGITUDE || r.LONG || r.LNG || '');
-            state.mtrBusStopMap.set(stopId.toUpperCase(), {
-              id: stopId,
-              agency: 'MTRB',
-              tc,
-              en,
-              lat,
-              lng,
-              routeId: (r.ROUTE_ID || '').toUpperCase(),
-              direction: (r.DIRECTION || '').toUpperCase(),
-              seq: parseInt(r.STATION_SEQNO || r.SEQ || '0', 10) || 0
-            });
+          if (rows.length > 0) {
+            const liveRouteTemp = new Map();
+            for (const r of rows) {
+              const stopId = (r.STATION_ID || r.BUS_STOP_ID || r.STOP_ID || '').trim();
+              if (!stopId) continue;
+              const upperId = stopId.toUpperCase();
+              const tc = (r.STATION_NAME_CHI || r.BUS_STOP_NAME_CHI || r.CHINESE_NAME || r.NAME_TC || stopId).trim();
+              const en = (r.STATION_NAME_ENG || r.BUS_STOP_NAME_ENG || r.ENGLISH_NAME || r.NAME_EN || tc).trim();
+              const lat = parseFloat(r.STATION_LATITUDE || r.LATITUDE || r.LAT || '');
+              const lng = parseFloat(r.STATION_LONGITUDE || r.LONGITUDE || r.LONG || r.LNG || '');
+              const routeId = (r.ROUTE_ID || '').trim().toUpperCase();
+              const dir = (r.DIRECTION || '').trim().toUpperCase() === 'I' ? 'I' : 'O';
+              const seq = parseInt(r.STATION_SEQNO || r.SEQ || '0', 10) || 0;
+
+              state.mtrBusStopMap.set(upperId, {
+                id: stopId,
+                agency: 'MTRB',
+                tc,
+                en,
+                lat,
+                lng
+              });
+
+              if (routeId) {
+                if (!liveRouteTemp.has(routeId)) {
+                  liveRouteTemp.set(routeId, { O: [], I: [] });
+                }
+                liveRouteTemp.get(routeId)[dir].push({ seq, id: upperId });
+              }
+            }
+            for (const [rt, dirs] of liveRouteTemp.entries()) {
+              dirs.O.sort((a, b) => a.seq - b.seq);
+              dirs.I.sort((a, b) => a.seq - b.seq);
+              state.mtrBusRouteStops.set(rt, {
+                O: dirs.O.map((x) => x.id),
+                I: dirs.I.map((x) => x.id)
+              });
+            }
+            state.dataLoaded.mtrBus = state.mtrBusStopMap.size > 0;
           }
-          state.dataLoaded.mtrBus = state.mtrBusStopMap.size > 0;
         } catch (_) {}
       }
 
@@ -1759,7 +2575,13 @@
       lucide.createIcons();
 
       // Fetch KMB, CTB, and MTR Bus route data simultaneously alongside local LRT route lookup
-      const shouldQueryMtrBus = Boolean(MTR_BUS_ROUTES[route] || /^K\d+/i.test(route) || route === '506');
+      hydrateMtrBusStaticData();
+      const shouldQueryMtrBus = Boolean(
+        MTR_BUS_ROUTES[route] ||
+        state.mtrBusRouteStops.has(route) ||
+        /^K\d+/i.test(route) ||
+        route === '506'
+      );
 
       const [
         kmbRouteOut,
@@ -1823,52 +2645,92 @@
         mtrBusSchedRes.status === 'fulfilled' && mtrBusSchedRes.value && Array.isArray(mtrBusSchedRes.value.busStop)
           ? mtrBusSchedRes.value
           : null;
+      const routeStopDirs = state.mtrBusRouteStops.get(route);
 
-      if (mtrBusData && mtrBusData.busStop.length > 0) {
+      if ((mtrBusData && mtrBusData.busStop.length > 0) || routeStopDirs) {
         const meta = MTR_BUS_ROUTES[route] || {};
-        const upStops = [];
-        const downStops = [];
-
-        for (const item of mtrBusData.busStop) {
-          const stopId = String(item.busStopId || '').trim();
-          if (!stopId) continue;
-          const cached = state.mtrBusStopMap.get(stopId.toUpperCase());
-          const dirMatch = stopId.match(/-(?:[A-Za-z]*)?([UD])(\d+)/i);
-          const dirChar = (dirMatch ? dirMatch[1] : cached?.direction || 'U').toUpperCase();
-          const numSeq = dirMatch ? parseInt(dirMatch[2], 10) : cached?.seq || 0;
-
-          const stopObj = {
-            id: stopId,
-            agency: 'MTRB',
-            routeName: route,
-            tc: cached?.tc || `港鐵巴士站 (${stopId})`,
-            en: cached?.en || `MTR Bus Stop ${stopId}`,
-            lat: cached ? cached.lat : NaN,
-            lng: cached ? cached.lng : NaN,
-            _rawSeq: numSeq
-          };
-
-          if (dirChar === 'D') {
-            downStops.push(stopObj);
-          } else {
-            upStops.push(stopObj);
+        const liveIdMap = new Map();
+        if (mtrBusData && Array.isArray(mtrBusData.busStop)) {
+          for (const item of mtrBusData.busStop) {
+            const rawId = String(item.busStopId || '').trim();
+            if (rawId) liveIdMap.set(rawId.toUpperCase(), rawId);
           }
         }
 
-        const finalizeMtrBusDir = (arr, fallbackTc, fallbackEn) => {
-          if (!arr.length) return null;
-          arr.sort((a, b) => a._rawSeq - b._rawSeq);
-          const numbered = arr.map((s, idx) => ({ ...s, seq: idx + 1 }));
-          const last = numbered[numbered.length - 1];
+        const makeMtrBusStopObj = (upperId, dirCode, seqNum) => {
+          const cached = state.mtrBusStopMap.get(upperId);
+          const displayId = liveIdMap.get(upperId) || cached?.id || upperId;
           return {
-            destTc: fallbackTc || last.tc,
-            destEn: fallbackEn || last.en,
-            stops: numbered
+            id: displayId,
+            agency: 'MTRB',
+            routeName: route,
+            direction: dirCode,
+            tc: cached?.tc || `港鐵巴士站 (${displayId})`,
+            en: cached?.en || `MTR Bus Stop ${displayId}`,
+            lat: cached ? cached.lat : NaN,
+            lng: cached ? cached.lng : NaN,
+            seq: seqNum
           };
         };
 
-        const outDir = finalizeMtrBusDir(upStops, meta.outTc, meta.outEn);
-        const inDir = finalizeMtrBusDir(downStops, meta.inTc, meta.inEn);
+        let outStops = [];
+        let inStops = [];
+
+        if (routeStopDirs && (routeStopDirs.O.length > 0 || routeStopDirs.I.length > 0)) {
+          const seenIds = new Set();
+          outStops = routeStopDirs.O.map((upperId, idx) => {
+            seenIds.add(upperId);
+            return makeMtrBusStopObj(upperId, 'O', idx + 1);
+          });
+          inStops = routeStopDirs.I.map((upperId, idx) => {
+            seenIds.add(upperId);
+            return makeMtrBusStopObj(upperId, 'I', idx + 1);
+          });
+
+          // Include any extra stops returned by live API (e.g., short-working or newly added stops)
+          for (const [upperId] of liveIdMap.entries()) {
+            if (seenIds.has(upperId)) continue;
+            const dirMatch = upperId.match(/-(?:[A-Z]*)?([UD])(\d+)/);
+            const isInbound = Boolean(dirMatch && dirMatch[1] === 'D' && inStops.length > 0);
+            if (isInbound) {
+              inStops.push(makeMtrBusStopObj(upperId, 'I', inStops.length + 1));
+            } else {
+              outStops.push(makeMtrBusStopObj(upperId, 'O', outStops.length + 1));
+            }
+          }
+        } else if (mtrBusData && mtrBusData.busStop.length > 0) {
+          // Fallback for any brand-new MTR Bus route not yet in static directory
+          const upTemp = [];
+          const downTemp = [];
+          for (const item of mtrBusData.busStop) {
+            const rawId = String(item.busStopId || '').trim();
+            if (!rawId) continue;
+            const upperId = rawId.toUpperCase();
+            const dirMatch = upperId.match(/-(?:[A-Z]*)?([UD])(\d+)/);
+            const dirChar = dirMatch ? dirMatch[1] : 'U';
+            const numSeq = dirMatch ? parseInt(dirMatch[2], 10) : 0;
+            const obj = { ...makeMtrBusStopObj(upperId, dirChar === 'D' ? 'I' : 'O', 0), _rawSeq: numSeq };
+            if (dirChar === 'D') downTemp.push(obj);
+            else upTemp.push(obj);
+          }
+          upTemp.sort((a, b) => a._rawSeq - b._rawSeq);
+          downTemp.sort((a, b) => a._rawSeq - b._rawSeq);
+          outStops = upTemp.map((s, idx) => ({ ...s, seq: idx + 1 }));
+          inStops = downTemp.map((s, idx) => ({ ...s, seq: idx + 1 }));
+        }
+
+        const finalizeMtrBusDir = (stopsArr, fallbackTc, fallbackEn) => {
+          if (!stopsArr.length) return null;
+          const last = stopsArr[stopsArr.length - 1];
+          return {
+            destTc: fallbackTc || last.tc,
+            destEn: fallbackEn || last.en,
+            stops: stopsArr
+          };
+        };
+
+        const outDir = finalizeMtrBusDir(outStops, meta.outTc, meta.outEn);
+        const inDir = finalizeMtrBusDir(inStops, meta.inTc, meta.inEn);
 
         if (outDir || inDir) {
           found.MTRB = { outbound: outDir, inbound: inDir };
@@ -2427,8 +3289,13 @@
       const busStops = Array.isArray(json?.busStop) ? json.busStop : [];
       const target = busStops.find((b) => String(b.busStopId).toUpperCase() === String(stop.id).toUpperCase());
 
+      const statusParts = [json?.routeStatusRemarkTitle, json?.routeStatusRemarkContent]
+        .map((s) => String(s || '').trim())
+        .filter(Boolean);
+      const statusNotice = statusParts.join('：');
+
       if (!target) {
-        return { items: [], notice: json?.routeStatusRemarkContent || '此車站暫無港鐵巴士班次資料。' };
+        return { items: [], notice: statusNotice || '此車站暫無港鐵巴士班次資料。' };
       }
       if (String(target.isSuspended) === '1') {
         return { items: [], notice: '此站港鐵巴士服務暫停。' };
@@ -2436,17 +3303,28 @@
 
       const meta = MTR_BUS_ROUTES[routeName] || {};
       const dirMatch = String(stop.id).match(/-(?:[A-Za-z]*)?([UD])\d+/i);
-      const isDown = dirMatch && dirMatch[1].toUpperCase() === 'D';
+      const isDown = stop.direction
+        ? stop.direction === 'I'
+        : Boolean(dirMatch && dirMatch[1].toUpperCase() === 'D');
       const defaultDestTc = isDown ? (meta.inTc || routeName) : (meta.outTc || routeName);
       const defaultDestEn = isDown ? (meta.inEn || '') : (meta.outEn || '');
 
       const buses = Array.isArray(target.bus) ? target.bus : [];
       const items = buses.map((b) => {
-        const secRaw = b.arrivalTimeInSecond !== '' && b.arrivalTimeInSecond !== undefined
-          ? parseInt(b.arrivalTimeInSecond, 10)
-          : parseInt(b.departureTimeInSecond, 10);
+        // Terminus stops typically provide departureTimeText (with sentinel arrivalTimeInSecond="108000");
+        // mid-route stops provide arrivalTimeText.
+        const arrText = String(b.arrivalTimeText || '').trim();
+        const depText = String(b.departureTimeText || '').trim();
+        const useArrival = Boolean(arrText);
+        const rawText = useArrival ? arrText : depText;
+
+        let secRaw = parseInt(useArrival ? b.arrivalTimeInSecond : b.departureTimeInSecond, 10);
+        if (Number.isNaN(secRaw) || secRaw >= 86400) {
+          const altSec = parseInt(useArrival ? b.departureTimeInSecond : b.arrivalTimeInSecond, 10);
+          secRaw = !Number.isNaN(altSec) && altSec < 86400 ? altSec : NaN;
+        }
         const mins = Number.isNaN(secRaw) ? null : Math.max(0, Math.round(secRaw / 60));
-        const rawText = String(b.arrivalTimeText || b.departureTimeText || '').trim();
+
         const isArriving =
           (mins !== null && mins <= 0) ||
           rawText.includes('即將') ||
@@ -2454,7 +3332,7 @@
           rawText.toLowerCase().includes('depart');
 
         const displayTime = isArriving
-          ? '即將抵達'
+          ? (rawText.includes('開出') ? '即將開出' : '即將抵達')
           : rawText || (mins !== null ? `${mins} 分鐘` : '—');
 
         const remarkParts = [];
@@ -2482,7 +3360,7 @@
       });
 
       items.sort((a, b) => a.sortKey - b.sortKey);
-      return { items, notice: json?.routeStatusRemarkContent || '' };
+      return { items, notice: statusNotice };
     }
 
     // =========================================================================
@@ -2820,6 +3698,7 @@
     // Boot application
     document.addEventListener('DOMContentLoaded', () => {
       hydrateCtbCacheFromStorage();
+      hydrateMtrBusStaticData();
       if (typeof L !== 'undefined') {
         initMap();
       }
