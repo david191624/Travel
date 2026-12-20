@@ -1676,7 +1676,10 @@
         query: '',
         results: {}, // { KMB?, CTB?, LRT?, MTRB? }
         activeOperator: null,
-        activeDirection: 'outbound'
+        activeDirection: 'outbound',
+        nearestEtaReqId: 0,
+        silentGeoPending: false,
+        autoPickDirOnLocate: false
       },
       modal: {
         isOpen: false,
@@ -2307,6 +2310,17 @@
       }
 
       recomputeAndRenderNearest();
+
+      // If a route search is currently displayed, auto-update nearest stop & live ETA card
+      if (state.routeSearch.query && state.routeSearch.activeOperator && state.routeSearch.results[state.routeSearch.activeOperator]) {
+        if (state.routeSearch.autoPickDirOnLocate) {
+          state.routeSearch.activeDirection = pickBestDirectionForLocation(
+            state.routeSearch.results[state.routeSearch.activeOperator]
+          );
+          state.routeSearch.autoPickDirOnLocate = false;
+        }
+        renderRouteSearchResults();
+      }
     }
 
     function requestUserLocation() {
@@ -2852,9 +2866,160 @@
       state.routeSearch.results = found;
       state.routeSearch.activeOperator = operators[0];
       const firstOpData = found[operators[0]];
-      state.routeSearch.activeDirection = firstOpData.outbound ? 'outbound' : 'inbound';
+      if (state.userLocation) {
+        state.routeSearch.activeDirection = pickBestDirectionForLocation(firstOpData);
+        state.routeSearch.autoPickDirOnLocate = false;
+      } else {
+        state.routeSearch.activeDirection = firstOpData.outbound ? 'outbound' : 'inbound';
+        state.routeSearch.autoPickDirOnLocate = true;
+        trySilentGeolocationForRouteSearch();
+      }
 
       renderRouteSearchResults();
+    }
+
+    function findNearestStopOnDirection(dirObj) {
+      if (!state.userLocation || !dirObj || !Array.isArray(dirObj.stops) || !dirObj.stops.length) {
+        return null;
+      }
+      const { lat, lng } = state.userLocation;
+      let best = null;
+      for (let i = 0; i < dirObj.stops.length; i++) {
+        const s = dirObj.stops[i];
+        if (Number.isNaN(s.lat) || Number.isNaN(s.lng)) continue;
+        const d = haversineMeters(lat, lng, s.lat, s.lng);
+        if (!best || d < best.distance) {
+          best = { stop: s, idx: i, distance: d };
+        }
+      }
+      return best;
+    }
+
+    function pickBestDirectionForLocation(opData) {
+      if (!opData) return 'outbound';
+      if (!opData.outbound) return 'inbound';
+      if (!opData.inbound) return 'outbound';
+      if (!state.userLocation) return 'outbound';
+
+      const outNearest = findNearestStopOnDirection(opData.outbound);
+      const inNearest = findNearestStopOnDirection(opData.inbound);
+      if (!outNearest && !inNearest) return 'outbound';
+      if (!outNearest) return 'inbound';
+      if (!inNearest) return 'outbound';
+
+      const outIsLast = outNearest.idx === opData.outbound.stops.length - 1;
+      const inIsLast = inNearest.idx === opData.inbound.stops.length - 1;
+
+      // If user is at the alighting terminus of one direction and within 150m of a boarding stop of the reverse direction, prefer the boarding direction
+      if (outIsLast && !inIsLast && inNearest.distance <= 150) return 'inbound';
+      if (inIsLast && !outIsLast && outNearest.distance <= 150) return 'outbound';
+
+      return inNearest.distance < outNearest.distance ? 'inbound' : 'outbound';
+    }
+
+    function trySilentGeolocationForRouteSearch() {
+      if (state.userLocation || state.routeSearch.silentGeoPending || !navigator.geolocation) return;
+      state.routeSearch.silentGeoPending = true;
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          state.routeSearch.silentGeoPending = false;
+          const btnText = document.getElementById('locateBtnText');
+          if (btnText) btnText.textContent = '重新定位';
+          setUserPosition(pos.coords.latitude, pos.coords.longitude, false);
+        },
+        () => {
+          state.routeSearch.silentGeoPending = false;
+          if (state.routeSearch.query && state.routeSearch.activeOperator) {
+            renderRouteSearchResults();
+          }
+        },
+        { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+      );
+    }
+
+    async function fetchEtaForStop(stop, routeFilter = null) {
+      if (stop.agency === 'KMB') return fetchKmbEta(stop, routeFilter);
+      if (stop.agency === 'CTB') return fetchCtbEta(stop, routeFilter);
+      if (stop.agency === 'MTR') return fetchMtrEta(stop);
+      if (stop.agency === 'LRT') return fetchLrtEta(stop, routeFilter);
+      if (stop.agency === 'MTRB') return fetchMtrBusEta(stop, routeFilter);
+      return { items: [] };
+    }
+
+    async function loadRouteNearestStopEta(nearestStop, routeQuery) {
+      const bodyEl = document.getElementById('routeNearestEtaBody');
+      const refreshIcon = document.getElementById('routeNearestRefreshIcon');
+      const updatedEl = document.getElementById('routeNearestUpdated');
+      if (!bodyEl || !nearestStop) return;
+
+      const reqId = ++state.routeSearch.nearestEtaReqId;
+      if (refreshIcon) refreshIcon.classList.add('animate-spin');
+
+      bodyEl.innerHTML = `
+        <div class="flex items-center gap-2 py-2 text-xs text-slate-500">
+          <i data-lucide="loader-2" class="h-3.5 w-3.5 animate-spin text-indigo-600"></i>
+          <span>正在載入最近車站實時到站時間...</span>
+        </div>
+      `;
+      lucide.createIcons();
+
+      try {
+        const result = await fetchEtaForStop(nearestStop, routeQuery);
+        if (reqId !== state.routeSearch.nearestEtaReqId) return;
+
+        const items = (result?.items || []).slice(0, 3);
+        const notice = result?.notice || '';
+        if (updatedEl) updatedEl.textContent = formatFullTime(new Date());
+
+        if (!items.length) {
+          bodyEl.innerHTML = `
+            <p class="py-1 text-xs font-medium text-slate-500">
+              ${notice ? escapeHtml(notice) : '此站現時未有實時班次資料（可能非服務時間或暫無班次）'}
+            </p>
+          `;
+        } else {
+          const noticeLine = notice
+            ? `<p class="mb-1.5 rounded-lg bg-amber-50 px-2 py-1 text-[11px] font-medium text-amber-800">${escapeHtml(notice)}</p>`
+            : '';
+          bodyEl.innerHTML = `
+            ${noticeLine}
+            <div class="space-y-1.5">
+              ${items
+                .map((item, idx) => {
+                  const timeHtml = item.isArriving
+                    ? `<span class="animate-flash-red inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-extrabold">${escapeHtml(item.displayTime)}</span>`
+                    : `<span class="text-sm font-extrabold ${item.minutes !== null && item.minutes <= 3 ? 'text-emerald-600' : 'text-slate-900'}">${escapeHtml(item.displayTime)}</span>${
+                        item.clockTime ? `<span class="ml-1 text-[11px] font-medium text-slate-400">${escapeHtml(item.clockTime)}</span>` : ''
+                      }`;
+                  const remarkHtml = item.remarkTc
+                    ? `<span class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-500">${escapeHtml(item.remarkTc)}</span>`
+                    : '';
+                  return `
+                    <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-50/90 px-2.5 py-1.5 ring-1 ring-slate-100">
+                      <div class="flex min-w-0 items-center gap-1.5">
+                        <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-[10px] font-bold text-indigo-700">${idx + 1}</span>
+                        <span class="truncate text-xs font-semibold text-slate-700">往 ${escapeHtml(item.destTc || '—')}</span>
+                        ${remarkHtml}
+                      </div>
+                      <div class="shrink-0 text-right">${timeHtml}</div>
+                    </div>
+                  `;
+                })
+                .join('')}
+            </div>
+          `;
+        }
+      } catch (err) {
+        if (reqId !== state.routeSearch.nearestEtaReqId) return;
+        bodyEl.innerHTML = `
+          <p class="py-1 text-xs font-medium text-red-600">無法載入到站時間 (${escapeHtml(err.message)})，請點擊車站重試</p>
+        `;
+      } finally {
+        if (reqId === state.routeSearch.nearestEtaReqId && refreshIcon) {
+          refreshIcon.classList.remove('animate-spin');
+        }
+        lucide.createIcons();
+      }
     }
 
     function renderRouteSearchResults() {
@@ -2933,6 +3098,71 @@
         `;
       };
 
+      const nearestInfo = findNearestStopOnDirection(activeData);
+
+      // Inline Nearest-Stop Live Arrival Card
+      let nearestCardHtml = '';
+      if (nearestInfo) {
+        const ns = nearestInfo.stop;
+        nearestCardHtml = `
+          <div class="mb-3 overflow-hidden rounded-2xl border border-indigo-200 bg-white shadow-sm ring-1 ring-indigo-500/10">
+            <div class="flex items-start justify-between gap-2 border-b border-indigo-100/80 bg-gradient-to-r from-indigo-50/90 to-blue-50/60 px-3 py-2.5">
+              <div class="min-w-0 flex-1">
+                <div class="mb-0.5 flex flex-wrap items-center gap-1.5">
+                  <span class="inline-flex items-center gap-1 rounded-full bg-indigo-600 px-2 py-0.5 text-[10px] font-bold text-white">
+                    <i data-lucide="navigation" class="h-2.5 w-2.5"></i>
+                    最近車站 #${ns.seq}
+                  </span>
+                  <span class="rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-indigo-700 ring-1 ring-indigo-200/80">${formatDistance(nearestInfo.distance)}</span>
+                  <span id="routeNearestUpdated" class="text-[10px] font-medium text-slate-400"></span>
+                </div>
+                <p class="truncate text-sm font-bold text-slate-900">${escapeHtml(ns.tc)}</p>
+                <p class="truncate text-[11px] text-slate-500">${escapeHtml(ns.en)}</p>
+              </div>
+              <div class="flex shrink-0 items-center gap-1">
+                <button
+                  id="routeNearestRefreshBtn"
+                  type="button"
+                  aria-label="更新最近車站班次"
+                  class="flex h-7 w-7 items-center justify-center rounded-full bg-white text-indigo-600 ring-1 ring-indigo-200/80 transition active:scale-90 hover:bg-indigo-50"
+                >
+                  <i data-lucide="refresh-cw" id="routeNearestRefreshIcon" class="h-3.5 w-3.5"></i>
+                </button>
+                <button
+                  id="routeNearestOpenModalBtn"
+                  type="button"
+                  class="rounded-full bg-indigo-600 px-2.5 py-1 text-[11px] font-semibold text-white transition active:scale-95 hover:bg-indigo-700"
+                >
+                  詳情
+                </button>
+              </div>
+            </div>
+            <div id="routeNearestEtaBody" class="px-3 py-2.5"></div>
+          </div>
+        `;
+      } else if (state.routeSearch.silentGeoPending) {
+        nearestCardHtml = `
+          <div class="mb-3 flex items-center gap-2 rounded-2xl border border-blue-100 bg-blue-50/70 px-3 py-2.5 text-xs font-medium text-blue-700">
+            <i data-lucide="loader-2" class="h-3.5 w-3.5 animate-spin"></i>
+            <span>正在定位以自動顯示最近車站實時班次...</span>
+          </div>
+        `;
+      } else if (!state.userLocation) {
+        nearestCardHtml = `
+          <div class="mb-3 flex items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-3 py-2 text-xs">
+            <span class="text-slate-500">開啟定位或點擊地圖，自動顯示最近車站班次</span>
+            <button
+              id="routeNearestLocateBtn"
+              type="button"
+              class="shrink-0 inline-flex items-center gap-1 rounded-full bg-blue-600 px-2.5 py-1 text-[11px] font-semibold text-white transition active:scale-95 hover:bg-blue-700"
+            >
+              <i data-lucide="crosshair" class="h-3 w-3"></i>
+              <span>開啟定位</span>
+            </button>
+          </div>
+        `;
+      }
+
       const stopsHtml = activeData
         ? activeData.stops
             .map((stop, idx) => {
@@ -2941,24 +3171,32 @@
                   ? haversineMeters(state.userLocation.lat, state.userLocation.lng, stop.lat, stop.lng)
                   : null;
               const isLast = idx === activeData.stops.length - 1;
+              const isNearest = Boolean(nearestInfo && nearestInfo.idx === idx);
               return `
                 <button
                   type="button"
                   data-route-stop-idx="${idx}"
-                  class="route-stop-row flex w-full items-center gap-3 px-3 py-2.5 text-left transition active:bg-slate-100 hover:bg-slate-50"
+                  class="route-stop-row flex w-full items-center gap-3 px-3 py-2.5 text-left transition active:bg-slate-100 ${
+                    isNearest ? 'bg-indigo-50/70 hover:bg-indigo-50' : 'hover:bg-slate-50'
+                  }"
                 >
                   <div class="relative flex flex-col items-center self-stretch">
-                    <span class="z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${opMeta.badgeClass}">
+                    <span class="z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${opMeta.badgeClass} ${
+                      isNearest ? 'ring-2 ring-indigo-500 ring-offset-1' : ''
+                    }">
                       ${stop.seq}
                     </span>
                     ${!isLast ? '<span class="mt-0.5 w-0.5 flex-1 bg-slate-200"></span>' : ''}
                   </div>
                   <div class="min-w-0 flex-1 pb-1">
-                    <p class="truncate text-sm font-bold text-slate-800">${escapeHtml(stop.tc)}</p>
+                    <div class="flex items-center gap-1.5">
+                      <p class="truncate text-sm font-bold ${isNearest ? 'text-indigo-950' : 'text-slate-800'}">${escapeHtml(stop.tc)}</p>
+                      ${isNearest ? '<span class="shrink-0 rounded-full bg-indigo-600 px-1.5 py-0.5 text-[9px] font-bold text-white">最近</span>' : ''}
+                    </div>
                     <p class="truncate text-[11px] text-slate-500">${escapeHtml(stop.en)}</p>
                   </div>
                   <div class="flex shrink-0 items-center gap-1">
-                    ${dist !== null ? `<span class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600">${formatDistance(dist)}</span>` : ''}
+                    ${dist !== null ? `<span class="rounded-full ${isNearest ? 'bg-indigo-100 text-indigo-700' : 'bg-slate-100 text-slate-600'} px-2 py-0.5 text-[10px] font-semibold">${formatDistance(dist)}</span>` : ''}
                     <i data-lucide="chevron-right" class="h-4 w-4 text-slate-300"></i>
                   </div>
                 </button>
@@ -2985,8 +3223,11 @@
             ${renderDirBtn('inbound', '回程', 'Inbound', inDir)}
           </div>
 
+          <!-- Auto-Loaded Nearest Stop Live Arrival Card -->
+          ${nearestCardHtml}
+
           <!-- Ordered Route-Stops List -->
-          <div class="max-h-72 overflow-y-auto rounded-2xl border border-slate-200/70 bg-white divide-y divide-slate-100">
+          <div id="routeStopsScrollList" class="max-h-72 overflow-y-auto rounded-2xl border border-slate-200/70 bg-white divide-y divide-slate-100">
             ${stopsHtml}
           </div>
         </div>
@@ -3010,6 +3251,7 @@
           const dir = btn.getAttribute('data-dir-switch');
           if (state.routeSearch.results[activeOperator][dir]) {
             state.routeSearch.activeDirection = dir;
+            state.routeSearch.autoPickDirOnLocate = false;
             renderRouteSearchResults();
           }
         });
@@ -3028,6 +3270,31 @@
           openEtaModal({ ...stop, distance: dist }, query);
         });
       });
+
+      // Bind nearest-stop live arrival card controls & auto-fetch ETA
+      if (nearestInfo) {
+        const nearestStopWithDist = { ...nearestInfo.stop, distance: nearestInfo.distance };
+        document.getElementById('routeNearestRefreshBtn')?.addEventListener('click', () => {
+          loadRouteNearestStopEta(nearestStopWithDist, query);
+        });
+        document.getElementById('routeNearestOpenModalBtn')?.addEventListener('click', () => {
+          openEtaModal(nearestStopWithDist, query);
+        });
+
+        // Smoothly bring the nearest stop into view inside the scrollable stop list
+        const scrollList = document.getElementById('routeStopsScrollList');
+        const nearestRow = scrollList?.querySelector(`[data-route-stop-idx="${nearestInfo.idx}"]`);
+        if (scrollList && nearestRow) {
+          scrollList.scrollTop = Math.max(0, nearestRow.offsetTop - 48);
+        }
+
+        loadRouteNearestStopEta(nearestStopWithDist, query);
+      } else {
+        document.getElementById('routeNearestLocateBtn')?.addEventListener('click', () => {
+          state.routeSearch.autoPickDirOnLocate = true;
+          requestUserLocation();
+        });
+      }
 
       lucide.createIcons();
     }
@@ -3655,6 +3922,9 @@
         document.getElementById('routeSearchClearBtn').classList.add('hidden');
         document.getElementById('routeSearchResults').classList.add('hidden');
         state.routeSearch.query = '';
+        state.routeSearch.results = {};
+        state.routeSearch.activeOperator = null;
+        state.routeSearch.nearestEtaReqId++;
       });
 
       // Quick route chips
